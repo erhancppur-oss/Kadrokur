@@ -367,7 +367,7 @@
     <string name="notif_payment_title">Payment reported</string>
     <string name="notif_payment_text">%1$s paid for %2$s. Confirm it.</string>
     <string name="notif_answers_title">New answers: %1$s</string>
-    <string name="notif_reminder_title">Match today at %1$s</string>
+    <string name="notif_reminder_title">Match at %1$s</string>
     <string name="share_count">%1$d/%2$d players · %3$s</string>
     <string name="share_price">%1$s per player</string>
     <string name="share_price_month">%1$s per player and month</string>

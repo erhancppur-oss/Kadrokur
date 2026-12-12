@@ -75,7 +75,7 @@ class SyncWorker(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
         return try {
             val now = System.currentTimeMillis()
             for (m in Repo.cachedMyMatches()) {
-                if (!m.isAdmin(me) || m.status != MStatus.OPEN || m.startAt < now - 86_400_000L || m.startAt > now + 8 * 86_400_000L) continue
+                if (!m.isAdmin(me) || m.status != MStatus.OPEN || m.startAt < now - 86_400_000L || m.startAt > now + 15 * 86_400_000L) continue
                 val since = Prefs.seen(m.code)
                 if (since == 0L) { Prefs.markSeen(m.code); continue }
                 val pays = if (m.settings.payTracking && Prefs.notifyPayments) Repo.paymentsSince(m.code, since).filter { it.status == Pay.PENDING } else emptyList()
