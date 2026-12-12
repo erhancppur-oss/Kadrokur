@@ -1,0 +1,21 @@
+{
+  "project_info": {
+    "project_number": "832615916753",
+    "project_id": "kadrokur-de607",
+    "storage_bucket": "kadrokur-de607.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:832615916753:android:fa8f1070c0e5010fb711f0",
+        "android_client_info": { "package_name": "com.maximasoft.kadrokur" }
+      },
+      "oauth_client": [
+        { "client_id": "832615916753-fegnotdgqoe5heepq3c16jo6ch8tlc63.apps.googleusercontent.com", "client_type": 3 }
+      ],
+      "api_key": [ { "current_key": "AIzaSyAtuW6K8iCikPCu5MdIXffAipF1Ji0yfyQ" } ],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,4 @@
+-keepattributes SourceFile,LineNumberTable,*Annotation*
+-keep class com.google.android.libraries.identity.googleid.** { *; }
+-if class androidx.credentials.CredentialManager
+-keep class androidx.credentials.playservices.** { *; }

@@ -1,0 +1,120 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'com.google.gms.google-services'
+    id 'com.google.firebase.crashlytics'
+}
+
+// Release signing: keystore.properties (git-ignored) - never commit it.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+// Google's official TEST ad ids (debug builds, and release until the real ids are set)
+def TEST_APP = 'ca-app-pub-3940256099942544~3347511713'
+def TEST_BANNER = 'ca-app-pub-3940256099942544/6300978111'
+def TEST_INTER = 'ca-app-pub-3940256099942544/1033173712'
+def TEST_REWARD = 'ca-app-pub-3940256099942544/5224354917'
+
+// Real AdMob ids (AdMob > Apps > Kadrokur)
+def REAL_APP = TEST_APP
+def REAL_BANNER = TEST_BANNER
+def REAL_INTER = TEST_INTER
+def REAL_REWARD = TEST_REWARD
+
+android {
+    namespace 'com.maximasoft.kadrokur'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.maximasoft.kadrokur'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    // the language is switched inside the app: ship both languages in every install
+    bundle { language { enableSplit = false } }
+
+    androidResources {
+        localeFilters += ['en', 'tr']
+    }
+
+    signingConfigs {
+        if (keystorePropsFile.exists()) {
+            release {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            manifestPlaceholders = [admobAppId: TEST_APP]
+            buildConfigField 'String', 'AD_BANNER', "\"${TEST_BANNER}\""
+            buildConfigField 'String', 'AD_INTERSTITIAL', "\"${TEST_INTER}\""
+            buildConfigField 'String', 'AD_REWARDED', "\"${TEST_REWARD}\""
+        }
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            manifestPlaceholders = [admobAppId: REAL_APP]
+            buildConfigField 'String', 'AD_BANNER', "\"${REAL_BANNER}\""
+            buildConfigField 'String', 'AD_INTERSTITIAL', "\"${REAL_INTER}\""
+            buildConfigField 'String', 'AD_REWARDED', "\"${REAL_REWARD}\""
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+        compose true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.12.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended:1.7.8'
+    implementation 'androidx.activity:activity-compose:1.12.0'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.core:core-splashscreen:1.2.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.10.0'
+    implementation 'androidx.navigation:navigation-compose:2.9.6'
+    implementation 'androidx.work:work-runtime-ktx:2.11.0'
+
+    implementation platform('com.google.firebase:firebase-bom:34.6.0')
+    implementation 'com.google.firebase:firebase-auth'
+    implementation 'com.google.firebase:firebase-firestore'
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation 'com.google.firebase:firebase-ai'
+    implementation 'com.google.firebase:firebase-appcheck-playintegrity'
+    debugImplementation 'com.google.firebase:firebase-appcheck-debug'
+
+    implementation 'androidx.credentials:credentials:1.5.0'
+    implementation 'androidx.credentials:credentials-play-services-auth:1.5.0'
+    implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+
+    implementation 'com.google.android.gms:play-services-ads:24.9.0'
+    implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+
+    testImplementation 'junit:junit:4.13.2'
+}

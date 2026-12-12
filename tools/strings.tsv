@@ -1,0 +1,377 @@
+app_name	Kadrokur	Kadrokur
+ai_language	English	Turkish
+percent_first	0	1
+percent_fmt	%1$d%%	%%%1$d
+ok	OK	Tamam
+cancel	Cancel	Vazgeç
+save	Save	Kaydet
+delete	Delete	Sil
+back	Back	Geri
+menu	Menu	Menü
+share	Share	Paylaş
+copy	Copy	Kopyala
+copied	Copied	Kopyalandı
+undo	Undo	Geri al
+add	Add	Ekle
+add_n	Add (%1$d)	Ekle (%1$d)
+less	Less	Azalt
+more	More	Artır
+none	None	Yok
+off	Off	Kapalı
+everyone	Everyone	Herkes
+retry	Try again	Tekrar dene
+leave	Leave	Ayrıl
+expand	Show	Aç
+collapse	Hide	Kapat
+discard	Leave	Çık
+discard_title	Leave without saving?	Kaydetmeden çıkılsın mı?
+discard_text	Your changes will be lost.	Yaptığınız değişiklikler kaybolur.
+no_app	No app found for this	Bunu açacak uygulama bulunamadı
+tab_matches	Matches	Maçlar
+tab_teams	Teams	Takımlar
+tab_stats	Statistics	İstatistik
+tab_profile	Profile	Profil
+hello	Hi %1$s!	Merhaba %1$s!
+home_sub	Ready for the next match?	Sıradaki maça hazır mısın?
+home_sub_empty	Create a match or join with a code.	Maç oluştur veya kodla katıl.
+next_match	NEXT MATCH	SIRADAKİ MAÇ
+create_match	Create match	Maç oluştur
+join_code	Join with code	Kodla katıl
+upcoming	Upcoming	Yaklaşan maçlar
+past	Past matches	Geçmiş maçlar
+waiting_result	Waiting for the result	Sonucu bekleyenler
+show_all	Show all (%1$d)	Tümünü göster (%1$d)
+no_matches	No matches yet	Henüz maç yok
+no_matches_text	Create a match and share its code on WhatsApp. Your friends can answer even without the app.	Bir maç oluştur, kodunu WhatsApp\'tan paylaş. Arkadaşların uygulama olmadan da yanıt verebilir.
+players_count	%1$d/%2$d players	%1$d/%2$d oyuncu
+you_in	You are in	Kadrodasın
+you_waiting	You are a reserve	Yedektesin
+you_out	Not coming	Gelmiyorsun
+you_maybe	Maybe	Belki
+you_none	Answer	Yanıtla
+started	Started	Başladı
+in_minutes	in %1$d min	%1$d dk sonra
+in_hours	in %1$d h	%1$d saat sonra
+in_days	in %1$d days	%1$d gün sonra
+match_default_name	%1$s match	%1$s maçı
+join_title	Join with a code	Kodla katıl
+join_text	Type the 6-character code or paste the link.	6 haneli kodu yaz veya linki yapıştır.
+join_hint	Code or link	Kod veya link
+match_code	Match code	Maç kodu
+team_code	Team code	Takım kodu
+edit_match	Edit match	Maçı düzenle
+create_and_share	Create and share	Oluştur ve paylaş
+match_title_opt	Match name (optional)	Maç adı (isteğe bağlı)
+i_play	I am playing too	Ben de oynuyorum
+i_play_sub	You are added to the list automatically	Listeye otomatik eklenirsin
+err_past	Choose a time in the future	İleri bir tarih ve saat seçin
+date	Date	Tarih
+time	Time	Saat
+weekday	Day of the week	Haftanın günü
+end_date	Ends on	Bitiş tarihi
+no_end	No end date	Süresiz
+venue	Pitch	Halı saha
+maps_link	Map link (optional)	Konum linki (isteğe bağlı)
+format	Format	Maç formatı
+custom	Custom	Özel
+duration	Duration	Süre
+minutes	%1$d min	%1$d dk
+price	Fee per player	Kişi başı ücret
+price_month	Monthly fee per player	Kişi başı aylık ücret
+fee_match	Per match	Maç başı
+fee_month	Monthly	Aylık
+note	Note	Not
+rules_title	Match settings	Maç ayarları
+rules_sub	Proposals, payments, reserves, team colours	Kadro önerisi, ödeme, yedekler, forma renkleri
+set_proposals	Who can propose line-ups?	Kim kadro önerebilir?
+selected_only	Selected players	Seçtiklerim
+selected_hint	Tap a player in the list to allow proposals.	Oyuncular sekmesinde oyuncuya dokunup izin verin.
+set_voting	Players vote on proposals	Öneriler oylansın
+set_pay	Track payments	Ödeme takibi
+set_pay_sub	Players tell you that they paid, you confirm	Oyuncu “Ödedim” der, siz onaylarsınız
+set_pay_visible	Everybody sees who paid	Ödeme durumunu herkes görsün
+set_web	Approve answers from the web	Web yanıtları onayımdan geçsin
+set_web_sub	For people who answer without the app	Uygulamasız yanıt verenler için
+set_ratings	Players rate each other	Oyuncular birbirini puanlasın
+set_ratings_sub	Ratings make the line-ups fairer	Puanlar kadroları daha dengeli yapar
+set_deadline	Answers until	Son yanıt zamanı
+until_start	Kick-off	Maç saatine kadar
+hours_before	%1$d h before	%1$d saat önce
+set_subs	Number of reserves	Yedek sayısı
+name_of	Name of %1$s	%1$s adı
+color_of	Colour of %1$s	%1$s rengi
+team_a	Team A	A Takımı
+team_b	Team B	B Takımı
+create_team	Create team	Takım kur
+edit_team	Edit team	Takımı düzenle
+team_name	Team name	Takım adı
+weekly_title	Weekly match (subscription)	Abonman maçı (her hafta)
+weekly_sub	Same pitch, same time: the next match opens by itself	Aynı saha, aynı saat: sıradaki maç kendiliğinden açılır
+team_edit_hint	Changes apply to the matches opened from now on.	Değişiklikler bundan sonra açılacak maçlarda geçerli olur.
+teams_sub	Your regular crews and weekly matches	Sabit ekiplerin ve abonman maçların
+no_teams	No teams yet	Henüz takım yok
+no_teams_text	Playing at the same pitch every week? Set it up once, the match opens by itself every week.	Her hafta aynı sahada mı oynuyorsunuz? Bir kez ayarlayın, maç her hafta kendiliğinden açılsın.
+every_week	%1$s %2$s	Her %1$s %2$s
+every	Every %1$s	Her %1$s
+no_weekly	No weekly match	Abonman yok
+open_next	Next match: %1$s	Sıradaki maç: %1$s
+join_team	Join the team	Takıma katıl
+join_team_title	Are you one of the team?	Bu takımda mısın?
+join_team_text	Join to see the matches and collect statistics.	Maçları görmek ve istatistik toplamak için katıl.
+skip_week	No match this week	Bu hafta maç yok
+skip_week_text	The open match is cancelled and the match of the following week is opened.	Açık maç iptal edilir ve sonraki haftanın maçı açılır.
+extra_match	Extra match	Ek maç
+new_team_match	New match with this team	Bu takımla maç aç
+weekly_note	The next match is opened by the organizer\'s phone once the previous one is over, so it needs an internet connection.	Sıradaki maçı, önceki maç bitince organizatörün telefonu açar; bunun için internet bağlantısı gerekir.
+share_team	Share the team link	Takım linkini paylaş
+squad	Squad (%1$d)	Kadro (%1$d)
+regular	Regular	Daimi
+regular_sub	Added to every weekly match automatically	Her haftanın maçına otomatik eklenir
+regular_hint	Regulars are added to every match. Tap a player to edit.	Daimi oyuncular her maça otomatik eklenir. Düzenlemek için oyuncuya dokunun.
+helper	Assistant organizer	Yardımcı organizatör
+helper_sub	Can edit matches and line-ups	Maçları ve kadroyu düzenleyebilir
+delete_team	Delete team	Takımı sil
+delete_team_text	The team and its season table are deleted for everybody. This cannot be undone.	Takım ve sezon tablosu herkes için silinir. Bu işlem geri alınamaz.
+leave_team	Leave team	Takımdan ayrıl
+team_missing	Team not found	Takım bulunamadı
+not_in_list	I am not listed	Listede yokum
+games_n	%1$d matches	%1$d maç
+tab_info	Info	Bilgi
+tab_players	Players	Oyuncular
+tab_lineup	Line-up	Kadro
+tab_result	Result	Sonuç
+match_missing	Match not found	Maç bulunamadı
+match_missing_text	Check the code. It may have been deleted by the organizer.	Kodu kontrol edin. Organizatör silmiş olabilir.
+offline_title	No connection	Bağlantı yok
+offline_text	This is not saved on your phone yet. Connect to the internet and open it again.	Bu sayfa telefonunda kayıtlı değil. İnternete bağlanıp tekrar aç.
+offline_first	An internet connection is needed for the first start.	İlk açılış için internet bağlantısı gerekiyor.
+add_calendar	Add to calendar	Takvime ekle
+open_map	Open map	Haritada aç
+open_team	Open team	Takımı aç
+cancel_match	Cancel match	Maçı iptal et
+cancel_match_text	Players will see that the match is cancelled. You can reopen it later.	Oyuncular maçın iptal edildiğini görür. Sonra yeniden açabilirsiniz.
+reopen_match	Reopen match	Maçı yeniden aç
+delete_match	Delete match	Maçı sil
+delete_match_text	The match, its line-up and statistics are deleted for everybody. This cannot be undone.	Maç, kadrosu ve istatistikleri herkes için silinir. Bu işlem geri alınamaz.
+leave_match	Leave match	Maçtan ayrıl
+leave_match_text	It disappears from your list. You can join again with the code.	Listenizden kalkar. Kodla yeniden katılabilirsiniz.
+cancelled	Cancelled	İptal
+finished	Finished	Bitti
+organizer_is	Organizer: %1$s	Organizatör: %1$s
+organizer	organizer	organizatör
+share_whatsapp	Invite on WhatsApp	WhatsApp\'tan davet et
+are_you_coming	Are you coming?	Geliyor musun?
+your_answer	Your answer	Yanıtın
+answers_closed	Answers are closed	Yanıt süresi doldu
+waiting_approval	Waiting for the organizer\'s approval	Organizatörün onayı bekleniyor
+on_waiting_list	The team is full, you are a reserve	Kadro dolu, yedek listesindesin
+list_full	The squad and the reserve list are full	Kadro ve yedek listesi dolu
+coming	Coming	Geliyorum
+maybe	Maybe	Belki
+not_coming	Not coming	Gelemem
+not_coming_short	Out	Yok
+already_listed	My name is already on the list	Adım listede zaten var
+which_one	Which one is you?	Hangisi sensin?
+my_payment	My payment	Ödemem
+i_paid	I paid	Ödedim
+pay_note	Kadrokur does not transfer money, it only keeps the list.	Kadrokur para aktarmaz, yalnızca listeyi tutar.
+pay_how	How did you pay?	Nasıl ödedin?
+pay_cash	Cash	Nakit
+pay_bank	Bank transfer	Havale / EFT
+pay_other	Other	Diğer
+paid	Paid	Ödendi
+not_paid	Not paid	Ödemedi
+pay_pending	To confirm	Onay bekliyor
+payment	Payment	Ödeme
+pay_summary	Payments	Ödemeler
+collected	Collected: %1$s	Toplanan: %1$s
+remaining	Open: %1$s	Kalan: %1$s
+says_paid	%1$s paid (%2$s)	%1$s ödediğini bildirdi (%2$s)
+not_received	Not received	Ödeme gelmedi
+remind_unpaid	Remind %1$d players	Ödemeyen %1$d kişiye hatırlat
+reserves	Reserves	Yedek
+needs_approval	Waiting for your approval	Onay bekleyenler
+approve	Approve	Onayla
+reject	Reject	Reddet
+no_players	Nobody yet	Henüz kimse yok
+no_players_text	Share the code or add players yourself.	Kodu paylaş veya oyuncuları kendin ekle.
+tap_player_hint	Tap a player to change skills, payment or answer.	Yetenek, ödeme veya yanıtı değiştirmek için oyuncuya dokunun.
+add_players	Add players	Oyuncu ekle
+add_players_text	One name per line. You can paste a WhatsApp list.	Her satıra bir isim yazın. WhatsApp\'taki listeyi yapıştırabilirsiniz.
+you	you	sen
+name	Name	Ad soyad
+position	Position	Mevki
+position2	Second position	İkinci mevki
+pos_gk	Goalkeeper	Kaleci
+pos_def	Defender	Defans
+pos_mid	Midfielder	Orta saha
+pos_fwd	Forward	Forvet
+pos_gk_s	GK	KL
+pos_def_s	DF	DF
+pos_mid_s	MF	OS
+pos_fwd_s	FW	FV
+foot	Strong foot	Güçlü ayak
+right	Right	Sağ
+left	Left	Sol
+both	Both	İkisi
+age	Age	Yaş
+shirt_number	Shirt number	Forma no
+skills	Skills (1–10)	Yetenekler (1–10)
+skill_speed	Speed	Hız
+skill_tech	Technique	Teknik
+skill_shot	Shooting	Şut
+skill_defence	Defence	Defans
+skill_stamina	Stamina	Kondisyon
+skill_keeper	Goalkeeping	Kalecilik
+power	Power %1$d	Güç %1$d
+may_propose	May propose line-ups	Kadro önerebilir
+release_claim	Unlink from phone	Telefon bağını kaldır
+remove_player	Remove player	Oyuncuyu çıkar
+remove_player_text	%1$s will be removed from the list.	%1$s listeden çıkarılacak.
+no_lineup	No line-up yet	Kadro henüz kurulmadı
+no_lineup_admin	The AI builds three balanced options from skills and statistics.	Yapay zekâ, yetenek ve istatistiklere göre üç dengeli seçenek hazırlar.
+no_lineup_player	The organizer has not set the teams yet.	Organizatör takımları henüz kurmadı.
+lineup_stale	The player list has changed. Update the line-up.	Oyuncu listesi değişti. Kadronun güncellenmesi gerekiyor.
+build_ai	Build with AI	Yapay zekâ ile kadro kur
+build_lineup	Build line-up	Kadro kur
+edit_lineup	Edit line-up	Kadroyu düzenle
+propose_lineup	Propose a line-up	Kadro öner
+edit_proposal	Edit my proposal	Önerimi düzenle
+send_proposal	Send proposal	Öneriyi gönder
+save_lineup	Save line-up	Kadroyu kaydet
+need_players	At least 2 confirmed players are needed.	En az 2 oyuncunun “Geliyorum” demesi gerekiyor.
+proposals	Proposals	Kadro önerileri
+proposal_of	%1$s\'s line-up	%1$s öneriyor
+votes	%1$d votes	%1$d oy
+vote	Vote	Oy ver
+use_this	Use this line-up	Bu kadroyu kullan
+lineup_by	Line-up by %1$s	Kadroyu kuran: %1$s
+share_lineup	Share the line-up	Kadroyu paylaş
+balance	Balance	Denge
+bal_great	very even	çok dengeli
+bal_ok	fairly even	dengeli sayılır
+bal_bad	one-sided	dengesiz
+option_n	Option %1$d	Seçenek %1$d
+ai_build	Build with AI	Yapay zekâ kursun
+ai_again	Suggest again	Yeniden öner
+more_options	3 more options (short video)	3 seçenek daha (kısa video)
+rules	Conditions	Koşullar
+rules_text	Pick two players, then choose whether they play together or against each other.	İki oyuncu seçin, aynı takımda mı yoksa karşı takımlarda mı oynayacaklarını belirleyin.
+rule_together	%1$s and %2$s together	%1$s ve %2$s aynı takımda
+rule_apart	%1$s and %2$s apart	%1$s ve %2$s ayrı takımlarda
+together	Together	Aynı takım
+apart	Apart	Ayrı takım
+drag_hint	Drag a player to move him. Drop him on another player to swap.	Oyuncuyu sürükleyip yerini değiştirin. Başka oyuncunun üstüne bırakırsanız yer değiştirirler.
+ai_comment	AI comment	Yapay zekâ yorumu
+formation_of	Formation of %1$s	%1$s dizilişi
+comparison	Comparison	Karşılaştırma
+strength	Strength	Güç
+attack	Attack	Hücum
+ai_fast	%1$s looks faster.	%1$s daha hızlı görünüyor.
+ai_fit	%1$s has more stamina.	%1$s kondisyonda önde.
+ai_solid	%1$s is stronger in defence.	%1$s defansta daha sağlam.
+ai_attack	%1$s is more dangerous in attack.	%1$s hücumda daha etkili.
+ai_keeper	%1$s has the better goalkeeper.	%1$s kalede daha güvende.
+ai_equal	The teams are almost identical.	İki takım neredeyse aynı güçte.
+ai_close	A very close match is expected.	Başa baş bir maç bekleniyor.
+ai_favourite	%1$s is a slight favourite with %2$d%%.	%1$s, %%%2$d ile biraz daha şanslı.
+card_preview	Picture to share	Paylaşılacak resim
+look_turf	Turf	Çim
+look_night	Night	Gece
+look_derby	Derby	Derbi
+share_picture	Send picture on WhatsApp	Resmi WhatsApp\'tan gönder
+share_text	Send as text	Yazı olarak gönder
+card_code	Match code %1$s	Maç kodu %1$s
+no_result	No result yet	Sonuç henüz yok
+no_result_lineup	The result can be entered after the line-up is set.	Sonuç girmek için önce kadronun kurulması gerekiyor.
+no_result_before	The result can be entered once the match has started.	Sonuç, maç başladıktan sonra girilebilir.
+no_result_admin	Enter the score, goals and assists.	Skoru, golleri ve asistleri girin.
+no_result_player	The organizer will enter the result.	Sonucu organizatör girecek.
+enter_result	Enter result	Sonucu gir
+edit_result	Edit result	Sonucu düzenle
+save_result	Save result	Sonucu kaydet
+share_result	Share the result	Sonucu paylaş
+score	Score	Skor
+goals_assists	Goals and assists	Goller ve asistler
+goals_hint	The score follows the goals you enter. Own goals: raise the score only.	Skor, girdiğiniz gollerle birlikte artar. Kendi kalesine gollerde yalnızca skoru artırın.
+goal	Goal	Gol
+assist	Assist	Asist
+score_low	The score is lower than the goals entered.	Skor, girilen gollerden düşük olamaz.
+rate_title	Rate the players	Oyuncuları puanla
+rate_done	You have rated	Puanlarını verdin
+rate_sub	1–10 points and a star for the man of the match. Players do not see who gave which points.	1–10 puan ver, maçın adamını yıldızla. Oyuncular kimin kaç puan verdiğini görmez.
+send_rating	Send ratings	Puanları gönder
+ratings	Ratings	Maç puanları
+ratings_note	Averages appear after the organizer opens the match.	Ortalamalar, organizatör maçı açtığında hesaplanır.
+mvp	Man of the match	Maçın adamı
+mvp_short	MVP	Maçın adamı
+personal	My statistics	Benim istatistiğim
+no_stats	No statistics yet	Henüz istatistik yok
+no_stats_text	They appear after your first finished match.	İlk maçının sonucu girilince burada görünür.
+no_team_stats_text	The table fills up once results are entered.	Sonuçlar girildikçe tablo dolar.
+goals	Goals	Gol
+assists	Assists	Asist
+games	Matches	Maç
+win_rate	Wins	Galibiyet
+wdl	W-D-L	G-B-M
+avg_rating	Avg. rating	Ort. puan
+goals_per_game	Goals per match	Maç başı gol
+last5	Last 5 matches	Son 5 maç
+rating_chart	Ratings of the last matches	Son maçların puanları
+points	Points	Puan durumu
+attendance	Attendance	Katılım
+rating	Rating	Maç puanı
+win_s	W	G
+draw_s	D	B
+loss_s	L	M
+slogan	Fair teams for every match	Her maça dengeli kadro
+welcome_text	No registration needed. Your name is shown to the people in your matches.	Üyelik gerekmez. Adın, katıldığın maçlardaki kişilere görünür.
+your_name	Your name	Adın
+start	Start	Başla
+have_account	I used Kadrokur before: sign in with Google	Daha önce kullandım: Google ile giriş yap
+terms_note	By continuing you accept the privacy policy.	Devam ederek gizlilik politikasını kabul etmiş olursun.
+edit_profile	My player card	Oyuncu kartım
+edit_profile_sub	Position, foot, age, skills	Mevki, ayak, yaş, yetenekler
+account	Account	Hesap
+guest_text	You are using the app as a guest. Link Google to keep your data when you change phones.	Misafir olarak kullanıyorsun. Telefon değişince verilerini kaybetmemek için Google hesabını bağla.
+link_google	Continue with Google	Google ile devam et
+linked_as	Linked with %1$s	%1$s ile bağlı
+google_ok	Google account linked	Google hesabı bağlandı
+google_failed	Google sign-in failed	Google ile giriş yapılamadı
+notifications	Notifications	Bildirimler
+enable_notifications	Allow notifications	Bildirimlere izin ver
+reminder	Remind me before the match	Maçtan önce hatırlat
+notify_pay	Payments of my matches	Maçlarımdaki ödemeler
+notify_pay_sub	Immediately while the app is open, otherwise checked every 15 minutes or later	Uygulama açıkken hemen, kapalıyken 15 dakika veya daha uzun aralıklarla
+notify_answers	Answers of players	Oyuncuların yanıtları
+language	Language	Dil
+theme	Appearance	Görünüm
+theme_dark	Dark	Koyu
+theme_light	Light	Açık
+theme_system	System	Sistem
+privacy	Privacy policy	Gizlilik politikası
+ad_choices	Ad privacy choices	Reklam gizlilik tercihleri
+share_app	Recommend Kadrokur	Kadrokur\'u öner
+share_app_text	Kadrokur builds balanced football teams and keeps the stats:	Kadrokur halı sahaya dengeli kadro kuruyor, istatistik tutuyor:
+delete_account	Delete my account and data	Hesabımı ve verilerimi sil
+delete_account_text	Your profile, your answers, and the matches and teams you organized are deleted. This cannot be undone.	Profilin, yanıtların ve organizatörü olduğun maçlar ile takımlar silinir. Bu işlem geri alınamaz.
+delete_failed	Could not delete. Check your connection and try again.	Silinemedi. Bağlantını kontrol edip tekrar dene.
+err_offline	No connection. Try again when you are online.	Bağlantı yok. İnternete bağlanınca tekrar deneyin.
+err_denied	Not saved: you do not have permission or answers are closed.	Kaydedilmedi: yetkiniz yok veya yanıt süresi dolmuş.
+err_other	Something went wrong. Please try again.	Bir sorun oluştu. Lütfen tekrar deneyin.
+channel_reminder	Match reminders	Maç hatırlatmaları
+channel_organizer	Organizer news	Organizatör bildirimleri
+notif_payment_title	Payment reported	Ödeme bildirimi
+notif_payment_text	%1$s paid for %2$s. Confirm it.	%1$s ödediğini bildirdi (%2$s). Onaylayın.
+notif_answers_title	New answers: %1$s	Yeni yanıtlar: %1$s
+notif_reminder_title	Match today at %1$s	Maç saati %1$s
+share_count	%1$d/%2$d players · %3$s	%1$d/%2$d kişi · %3$s
+share_price	%1$s per player	Kişi başı %1$s
+share_price_month	%1$s per player and month	Kişi başı aylık %1$s
+share_code	Code:	Kod:
+share_team_code	Team code:	Takım kodu:
+share_join	Answer here (works without the app):	Buradan yanıt ver (uygulama gerekmez):
+share_weekly	Every %1$s at %2$s	Her %1$s %2$s
+share_pin	Pin this link, it always shows the next match:	Bu linki gruba sabitleyin, hep sıradaki maçı gösterir:
+share_pay_reminder	Open payment: %1$s per player	Ödemesi beklenenler (kişi başı %1$s):
+share_pay_link	Tell us when you paid:	Ödeyince buradan bildir:

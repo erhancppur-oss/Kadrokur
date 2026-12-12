@@ -1,0 +1,165 @@
+rules_version = '2';
+
+// Kadrokur: a match or team can be opened by anyone who knows its code, but never listed by strangers.
+// Only organizers (adminIds) change it. Players may change nothing but their own answer, payment note, proposal and vote.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function signed() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+
+    // Adds or removes nobody but the signed-in user.
+    function onlyMyMembership() {
+      let before = resource.data.memberIds.toSet();
+      let after = request.resource.data.memberIds.toSet();
+      return changed().hasOnly(['memberIds'])
+        && after.size() <= 300
+        && after.difference(before).hasOnly([me()])
+        && before.difference(after).hasOnly([me()])
+        && !(me() in before && !(me() in after) && me() in resource.data.adminIds);
+    }
+
+    function validPerson(d) {
+      return str(d.name, 40) && d.name.size() > 0
+        && (d.uid == null || str(d.uid, 128))
+        && d.skills is map && d.skills.size() <= 8
+        && d.stats is map && d.stats.size() <= 12
+        && d.size() <= 20;
+    }
+    function personalKeys() {
+      return ['name', 'pos', 'pos2', 'foot', 'age', 'number', 'skills', 'stats', 'uid', 'source', 'status', 'respondedAt'];
+    }
+
+    match /config/{id} {
+      allow get: if true;
+    }
+
+    match /users/{uid} {
+      allow read, delete: if signed() && me() == uid;
+      allow create, update: if signed() && me() == uid
+        && str(request.resource.data.name, 40) && request.resource.data.size() <= 16;
+    }
+
+    match /groups/{gid} {
+      function g() { return getAfter(/databases/$(db)/documents/groups/$(gid)).data; }
+      function gAdmin() { return signed() && me() in g().adminIds; }
+      function validGroup(d) {
+        return str(d.name, 60) && str(d.venue, 100) && str(d.mapsUrl, 500) && str(d.note, 500)
+          && d.ownerId in d.adminIds && d.adminIds.size() <= 10 && d.memberIds.size() <= 300
+          && d.sizeA is int && d.sizeA >= 2 && d.sizeA <= 11 && d.sizeB is int && d.sizeB >= 2 && d.sizeB <= 11
+          && d.settings is map && d.size() <= 30;
+      }
+
+      allow get: if signed();
+      allow list: if signed() && me() in resource.data.memberIds;
+      allow create: if signed() && gid.size() == 6 && request.resource.data.ownerId == me()
+        && me() in request.resource.data.memberIds && validGroup(request.resource.data);
+      allow update: if signed() && (
+        (me() in resource.data.adminIds && request.resource.data.ownerId == resource.data.ownerId && validGroup(request.resource.data))
+        || onlyMyMembership());
+      allow delete: if signed() && me() == resource.data.ownerId;
+
+      match /players/{pid} {
+        allow read: if signed();
+        allow create: if signed() && validPerson(request.resource.data) && (gAdmin()
+          || (pid == me() && request.resource.data.uid == me() && request.resource.data.regular == false));
+        allow update: if signed() && validPerson(request.resource.data) && (gAdmin()
+          || (resource.data.uid == me() && request.resource.data.uid == me() && changed().hasOnly(personalKeys()))
+          || (resource.data.uid == null && request.resource.data.uid == me() && changed().hasOnly(['uid'])));
+        allow delete: if signed() && (resource.data.uid == me() || gAdmin());
+      }
+    }
+
+    match /matches/{code} {
+      function m() { return getAfter(/databases/$(db)/documents/matches/$(code)).data; }
+      function mAdmin() { return signed() && me() in m().adminIds; }
+      function answersOpen() {
+        return m().status == 'open'
+          && request.time.toMillis() < m().startAt - m().settings.deadlineHours * 3600000;
+      }
+      function ownsPlayer(pid) {
+        return exists(/databases/$(db)/documents/matches/$(code)/players/$(pid))
+          && get(/databases/$(db)/documents/matches/$(code)/players/$(pid)).data.uid == me();
+      }
+      function validMatch(d) {
+        return str(d.title, 60) && str(d.venue, 100) && str(d.mapsUrl, 500) && str(d.note, 500)
+          && d.organizerId in d.adminIds && d.adminIds.size() <= 10 && d.memberIds.size() <= 300
+          && d.startAt is int && d.status in ['open', 'finished', 'cancelled']
+          && d.sizeA is int && d.sizeA >= 2 && d.sizeA <= 11 && d.sizeB is int && d.sizeB >= 2 && d.sizeB <= 11
+          && d.settings is map && d.lineup is map && d.size() <= 30;
+      }
+
+      allow get: if signed();
+      allow list: if signed() && me() in resource.data.memberIds;
+      allow create: if signed() && code.size() == 6 && me() in request.resource.data.adminIds
+        && me() in request.resource.data.memberIds && validMatch(request.resource.data);
+      allow update: if signed() && (
+        (me() in resource.data.adminIds && request.resource.data.organizerId == resource.data.organizerId && validMatch(request.resource.data))
+        || onlyMyMembership());
+      allow delete: if signed() && me() == resource.data.organizerId;
+
+      match /players/{pid} {
+        function freshAnswer() {
+          return request.resource.data.respondedAt is int
+            && (request.resource.data.respondedAt >= request.time.toMillis() - 86400000)
+            && request.resource.data.status in ['in', 'maybe', 'out'];
+        }
+        function approvalOk() {
+          return request.resource.data.approved == !(m().settings.webApproval && request.resource.data.source == 'web');
+        }
+        allow read: if signed();
+        allow create: if signed() && validPerson(request.resource.data) && (mAdmin()
+          || (pid == me() && request.resource.data.uid == me() && request.resource.data.regular == false
+              && answersOpen() && freshAnswer() && approvalOk()));
+        allow update: if signed() && validPerson(request.resource.data) && (mAdmin()
+          // own record: answers only while the list is open, personal details at any time
+          || (resource.data.uid == me() && request.resource.data.uid == me() && changed().hasOnly(personalKeys())
+              && (!changed().hasAny(['status', 'respondedAt']) || (answersOpen() && (!changed().hasAny(['respondedAt']) || freshAnswer()))))
+          // a name added by the organizer is taken over by its owner
+          || (resource.data.uid == null && request.resource.data.uid == me() && answersOpen()
+              && changed().hasOnly(['uid', 'source', 'status', 'respondedAt'])
+              && (!changed().hasAny(['respondedAt']) || freshAnswer())));
+        allow delete: if signed() && (resource.data.uid == me() || mAdmin());
+      }
+
+      match /payments/{pid} {
+        function validPayment(d) {
+          return d.status in ['none', 'pending', 'paid'] && str(d.method, 20) && d.updatedAt is int && d.keys().hasOnly(['status', 'method', 'updatedAt']);
+        }
+        allow read: if signed() && (m().settings.payVisible == 'all' || mAdmin() || ownsPlayer(pid));
+        allow create, update: if signed() && validPayment(request.resource.data) && (mAdmin()
+          || (ownsPlayer(pid) && request.resource.data.status in ['none', 'pending']
+              && (resource == null || resource.data.status != 'paid')));
+        allow delete: if signed() && (mAdmin() || ownsPlayer(pid));
+      }
+
+      match /proposals/{uid} {
+        function mayPropose() {
+          return m().settings.proposals == 'all'
+            || (m().settings.proposals == 'selected' && me() in m().proposerIds) || mAdmin();
+        }
+        allow read: if signed();
+        allow create, update: if signed() && uid == me() && me() in m().memberIds && m().status == 'open' && mayPropose()
+          && str(request.resource.data.name, 40) && request.resource.data.lineup is map && request.resource.data.size() <= 4;
+        allow delete: if signed() && (uid == me() || mAdmin());
+      }
+
+      match /votes/{uid} {
+        allow read: if signed();
+        allow create, update: if signed() && uid == me() && m().status == 'open' && m().settings.voting
+          && str(request.resource.data.p, 128) && request.resource.data.size() == 1;
+        allow delete: if signed() && (uid == me() || mAdmin());
+      }
+
+      match /ratings/{uid} {
+        allow read: if signed() && (uid == me() || mAdmin());
+        allow create, update: if signed() && uid == me() && me() in m().memberIds && m().status == 'finished' && m().settings.ratings
+          && request.resource.data.scores is map && request.resource.data.scores.size() <= 30
+          && (request.resource.data.mvp == null || str(request.resource.data.mvp, 128)) && request.resource.data.size() == 2;
+        allow delete: if signed() && (uid == me() || mAdmin());
+      }
+    }
+  }
+}

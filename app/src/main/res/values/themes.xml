@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pitch_dark">#0B1611</color>
+    <style name="Theme.Kadrokur" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/pitch_dark</item>
+    </style>
+    <style name="Theme.Kadrokur.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/pitch_dark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Kadrokur</item>
+    </style>
+</resources>
