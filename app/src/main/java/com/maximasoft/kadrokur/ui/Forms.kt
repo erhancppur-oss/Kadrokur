@@ -87,9 +87,10 @@ fun MatchFormScreen(code: String?, groupId: String?, onBack: () -> Unit, onDone:
     }
     val x = d
     BackHandler(x != null && code == null) { leave = true }
-    val past = stringPast()
+    val past = stringPast(); val noVenue = s(R.string.err_venue)
     Page(s(if (code == null) R.string.create_match else R.string.edit_match), { if (code == null) leave = true else onBack() }, bottom = {
-        if (x != null) BigButton(s(if (code == null) R.string.create_and_share else R.string.save), Icons.Rounded.Check, Modifier.padding(16.dp, 8.dp), x.venue.isNotBlank()) {
+        if (x != null) BigButton(s(if (code == null) R.string.create_and_share else R.string.save), Icons.Rounded.Check, Modifier.padding(16.dp, 8.dp)) {
+            if (x.venue.isBlank()) { say(noVenue); return@BigButton }
             if (x.startAt() < System.currentTimeMillis() && (old == null || old!!.startAt != x.startAt())) { say(past); return@BigButton }
             val m = old
             if (m != null) {
@@ -128,9 +129,11 @@ fun GroupFormScreen(id: String?, onBack: () -> Unit, onDone: (String, Boolean) -
     var d by remember { mutableStateOf(if (id == null) Draft(Group("")) else null) }
     var old by remember { mutableStateOf<Group?>(null) }
     LaunchedEffect(id) { if (id != null) (Repo.group(id).first { it !is Doc.Loading } as? Doc.Ok)?.value?.let { old = it; d = Draft(it) } ?: onBack() }
-    val x = d
+    val x = d; val say = toast(); val noName = s(R.string.err_team_name); val noVenue = s(R.string.err_venue)
     Page(s(if (id == null) R.string.create_team else R.string.edit_team), onBack, bottom = {
-        if (x != null) BigButton(s(R.string.save), Icons.Rounded.Check, Modifier.padding(16.dp, 8.dp), x.name.isNotBlank() && (!x.weekly || x.venue.isNotBlank())) {
+        if (x != null) BigButton(s(R.string.save), Icons.Rounded.Check, Modifier.padding(16.dp, 8.dp)) {
+            if (x.name.isBlank()) { say(noName); return@BigButton }
+            if (x.weekly && x.venue.isBlank()) { say(noVenue); return@BigButton }
             val f = x.fields() + mapOf("name" to x.name.trim(), "weekly" to x.weekly, "weekday" to x.weekday, "minuteOfDay" to x.minute, "endDate" to x.endDate)
             val g = old
             if (g != null) { Repo.updateGroup(g.id, f); onDone(g.id, false) }

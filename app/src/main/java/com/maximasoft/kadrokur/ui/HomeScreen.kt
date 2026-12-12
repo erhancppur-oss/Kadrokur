@@ -49,7 +49,7 @@ fun HomeScreen(matches: List<Match>?, onOpen: (String) -> Unit, onCreate: () -> 
                     Text(s(R.string.hello, profile?.name?.substringBefore(' ').orEmpty()), style = MaterialTheme.typography.headlineMedium)
                     Text(s(if (upcoming.isEmpty()) R.string.home_sub_empty else R.string.home_sub), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Shirt(Color(0xFF2E9E5B), profile?.number?.takeIf { it > 0 }?.toString() ?: "", 52.dp)
+                Shirt(Color(0xFF2E9E5B), profile?.number?.takeIf { it > 0 }?.toString() ?: initials(profile?.name ?: ""), 52.dp)
             }
         }
         upcoming.firstOrNull()?.let { m -> item(key = "hero") { HeroCard(m, now) { onOpen(m.code) } } }

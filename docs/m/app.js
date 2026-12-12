@@ -164,18 +164,18 @@ function list(m, r) {
 const NS = 'http://www.w3.org/2000/svg';
 function svg(tag, a, ...k) { const e = document.createElementNS(NS, tag); for (const [x, v] of Object.entries(a)) e.setAttribute(x, v); e.append(...k); return e; }
 function pitch(m, l) {
-  const s = svg('svg', { viewBox: '0 0 70 100', class: 'pitch', role: 'img', 'aria-label': L.lineup });
-  for (let i = 0; i < 10; i++) s.append(svg('rect', { x: 0, y: i * 10, width: 70, height: 10.1, fill: i % 2 ? '#14663a' : '#187445' }));
+  const s = svg('svg', { viewBox: '0 0 70 112', class: 'pitch', role: 'img', 'aria-label': L.lineup });
+  for (let i = 0; i < 10; i++) s.append(svg('rect', { x: 0, y: i * 11.2, width: 70, height: 11.3, fill: i % 2 ? '#14663a' : '#187445' }));
   const line = { fill: 'none', stroke: '#ffffffa8', 'stroke-width': .5 };
-  s.append(svg('rect', { x: 2.5, y: 2.5, width: 65, height: 95, rx: 1, ...line }), svg('path', { d: 'M2.5 50h65M19 2.5v13h32v-13M19 97.5v-13h32v13M28 2.5v5h14v-5M28 97.5v-5h14v5', ...line }), svg('circle', { cx: 35, cy: 50, r: 9, ...line }));
-  const by = Object.fromEntries(S.players.map(p => [p.id, p])), most = Math.max(l.a.length, l.b.length), r = most <= 7 ? 4.3 : most <= 9 ? 3.8 : 3.3;
+  s.append(svg('rect', { x: 2.5, y: 2.5, width: 65, height: 107, rx: 1, ...line }), svg('path', { d: 'M2.5 56h65M19 2.5v14h32v-14M19 109.5v-14h32v14M28 2.5v5h14v-5M28 109.5v-5h14v5', ...line }), svg('circle', { cx: 35, cy: 56, r: 9, ...line }));
+  const by = Object.fromEntries(S.players.map(p => [p.id, p])), most = Math.max(l.a.length, l.b.length), r = most <= 7 ? 3.9 : most <= 9 ? 3.5 : 3.1, names = [];
   for (const [ids, isA, c] of [[l.a, true, color(m.settings.colorA)], [l.b, false, color(m.settings.colorB)]]) ids.forEach((id, i) => {
-    const [px, py] = l.spots?.[id] || [(i + 1) / (ids.length + 1), .5], x = (isA ? px : 1 - px) * 70, y = isA ? 91 - py * 35 : 6.5 + py * 35, n = by[id]?.name || '?';
+    const [px, py] = l.spots?.[id] || [(i + 1) / (ids.length + 1), .5], x = (isA ? px : 1 - px) * 70, y = isA ? 102.5 - py * 41.5 : 6 + py * 41.5, n = by[id]?.name || '?';
     const v = parseInt(c.slice(1), 16), dark = (v >> 16) * .3 + (v >> 8 & 255) * .59 + (v & 255) * .11 > 150;
-    s.append(svg('circle', { cx: x, cy: y, r, fill: c, stroke: '#fff', 'stroke-width': .5 }), svg('text', { x, y: y + r * .33, 'text-anchor': 'middle', 'font-size': r * .95, 'font-weight': 800, fill: dark ? '#111' : '#fff' }, initials(n)),
-      svg('text', { x, y: y + r + 2.9, 'text-anchor': 'middle', 'font-size': 2.6, 'font-weight': 700, fill: '#fff', stroke: '#0a2a18', 'stroke-width': .7, 'paint-order': 'stroke' }, short(n)));
+    s.append(svg('circle', { cx: x, cy: y, r, fill: c, stroke: '#fff', 'stroke-width': .5 }), svg('text', { x, y: y + r * .33, 'text-anchor': 'middle', 'font-size': r * .95, 'font-weight': 800, fill: dark ? '#111' : '#fff' }, initials(n)));
+    names.push(svg('text', { x, y: y + r + 2.9, 'text-anchor': 'middle', 'font-size': 2.6, 'font-weight': 700, fill: '#fff', stroke: '#0a2a18', 'stroke-width': .7, 'paint-order': 'stroke' }, short(n)));
   });
-  return s;
+  s.append(...names); return s;
 }
 const teams = m => h('div', { className: 'teams' }, ['a', 'b'].map(s => h('span', {}, h('i', { className: 'dot', style: 'background:' + color(s === 'a' ? m.settings.colorA : m.settings.colorB) }), teamN(m, s))));
 function lineup(m) {

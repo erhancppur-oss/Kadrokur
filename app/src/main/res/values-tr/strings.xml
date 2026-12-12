@@ -254,7 +254,7 @@
     <string name="bal_great">çok dengeli</string>
     <string name="bal_ok">dengeli sayılır</string>
     <string name="bal_bad">dengesiz</string>
-    <string name="option_n">Seçenek %1$d</string>
+    <string name="option_n">%1$d. öneri</string>
     <string name="ai_build">Yapay zekâ kursun</string>
     <string name="ai_again">Yeniden öner</string>
     <string name="more_options">3 seçenek daha (kısa video)</string>
@@ -264,7 +264,7 @@
     <string name="rule_apart">%1$s ve %2$s ayrı takımlarda</string>
     <string name="together">Aynı takım</string>
     <string name="apart">Ayrı takım</string>
-    <string name="drag_hint">Oyuncuyu sürükleyip yerini değiştirin. Başka oyuncunun üstüne bırakırsanız yer değiştirirler.</string>
+    <string name="drag_hint">Oyuncuya basılı tutup sürükleyin. Başka oyuncunun üstüne bırakırsanız yer değiştirirler.</string>
     <string name="ai_comment">Yapay zekâ yorumu</string>
     <string name="formation_of">%1$s dizilişi</string>
     <string name="comparison">Karşılaştırma</string>
@@ -378,4 +378,6 @@
     <string name="share_pin">Bu linki gruba sabitleyin, hep sıradaki maçı gösterir:</string>
     <string name="share_pay_reminder">Ödemesi beklenenler (kişi başı %1$s):</string>
     <string name="share_pay_link">Ödeyince buradan bildir:</string>
+    <string name="err_venue">Halı sahanın adını yazın</string>
+    <string name="err_team_name">Takım adını yazın</string>
 </resources>

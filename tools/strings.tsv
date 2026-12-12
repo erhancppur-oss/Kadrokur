@@ -251,7 +251,7 @@ balance	Balance	Denge
 bal_great	very even	çok dengeli
 bal_ok	fairly even	dengeli sayılır
 bal_bad	one-sided	dengesiz
-option_n	Option %1$d	Seçenek %1$d
+option_n	Pick %1$d	%1$d. öneri
 ai_build	Build with AI	Yapay zekâ kursun
 ai_again	Suggest again	Yeniden öner
 more_options	3 more options (short video)	3 seçenek daha (kısa video)
@@ -261,8 +261,8 @@ rule_together	%1$s and %2$s together	%1$s ve %2$s aynı takımda
 rule_apart	%1$s and %2$s apart	%1$s ve %2$s ayrı takımlarda
 together	Together	Aynı takım
 apart	Apart	Ayrı takım
-drag_hint	Drag a player to move him. Drop him on another player to swap.	Oyuncuyu sürükleyip yerini değiştirin. Başka oyuncunun üstüne bırakırsanız yer değiştirirler.
-ai_comment	AI comment	Yapay zekâ yorumu
+drag_hint	Press and hold a player, then drag. Drop on another player to swap them.	Oyuncuya basılı tutup sürükleyin. Başka oyuncunun üstüne bırakırsanız yer değiştirirler.
+ai_comment	Match preview	Maç yorumu
 formation_of	Formation of %1$s	%1$s dizilişi
 comparison	Comparison	Karşılaştırma
 strength	Strength	Güç
@@ -274,7 +274,7 @@ ai_attack	%1$s is more dangerous in attack.	%1$s hücumda daha etkili.
 ai_keeper	%1$s has the better goalkeeper.	%1$s kalede daha güvende.
 ai_equal	The teams are almost identical.	İki takım neredeyse aynı güçte.
 ai_close	A very close match is expected.	Başa baş bir maç bekleniyor.
-ai_favourite	%1$s is a slight favourite with %2$d%%.	%1$s, %%%2$d ile biraz daha şanslı.
+ai_favourite	%1$s is the favourite with %2$d%%.	%1$s, %%%2$d ihtimalle favori.
 card_preview	Picture to share	Paylaşılacak resim
 look_turf	Turf	Çim
 look_night	Night	Gece
@@ -375,3 +375,5 @@ share_weekly	Every %1$s at %2$s	Her %1$s %2$s
 share_pin	Pin this link, it always shows the next match:	Bu linki gruba sabitleyin, hep sıradaki maçı gösterir:
 share_pay_reminder	Open payment: %1$s per player	Ödemesi beklenenler (kişi başı %1$s):
 share_pay_link	Tell us when you paid:	Ödeyince buradan bildir:
+err_venue	Type the name of the pitch	Halı sahanın adını yazın
+err_team_name	Type a team name	Takım adını yazın

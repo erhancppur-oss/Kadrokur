@@ -50,7 +50,7 @@ object Formations {
         val res = LinkedHashMap<String, Pair<Float, Float>>()
         val gk = left.maxWith(compareBy({ if (it.pos == Pos.GK) 2 else if (it.pos2 == Pos.GK) 1 else 0 },
             { it.skills[Skill.KEEPER] }, { -Balance.strength(it) }))
-        left.remove(gk); res[gk.id] = 0.5f to 0.07f
+        left.remove(gk); res[gk.id] = 0.5f to 0f
         val lines = if (fits(f, t.size)) lines(f) else lines(generic(t.size))
         val groups = arrayOfNulls<List<Player>>(lines.size)
         // defence and attack choose first, midfield takes the rest
@@ -66,7 +66,7 @@ object Formations {
                 .thenByDescending { Balance.strength(it, target) }).take(lines[li])
             left.removeAll(pick.toSet()); groups[li] = pick
         }
-        val top = 0.90f; val bottom = 0.30f
+        val top = 0.96f; val bottom = (1f / lines.size).coerceIn(0.28f, 0.45f)
         groups.forEachIndexed { li, g ->
             val y = if (lines.size == 1) 0.55f else bottom + (top - bottom) * li / (lines.size - 1)
             // left-footers go to the left side

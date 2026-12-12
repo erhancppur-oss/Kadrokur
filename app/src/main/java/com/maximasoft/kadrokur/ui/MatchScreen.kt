@@ -102,7 +102,7 @@ private fun MatchLoaded(m: Match, onBack: () -> Unit, onEdit: () -> Unit, onLine
         Column(Modifier.padding(pad).fillMaxSize()) {
             PrimaryTabRow(tab, containerColor = MaterialTheme.colorScheme.background) {
                 listOf(R.string.tab_info, R.string.tab_players, R.string.tab_lineup, R.string.tab_result).forEachIndexed { i, t ->
-                    Tab(tab == i, { tab = i }, text = { OneLine(s(t), style = MaterialTheme.typography.labelLarge) }) }
+                    Tab(tab == i, { tab = i }, unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant, text = { OneLine(s(t), style = MaterialTheme.typography.labelLarge) }) }
             }
             if (players == null) Loading() else when (tab) {
                 0 -> InfoTab(ui)

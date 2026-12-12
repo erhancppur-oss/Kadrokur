@@ -4,7 +4,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -50,11 +50,11 @@ import kotlin.math.roundToInt
 /** Portrait pitch: side A defends the bottom goal, side B the top one. */
 @Composable
 fun Pitch(lineup: Lineup, players: Map<String, Player>, st: MatchSettings, modifier: Modifier = Modifier, highlight: String? = null, onDrop: ((String, Boolean, Float, Float) -> Unit)? = null) {
-    BoxWithConstraints(modifier.fillMaxWidth().aspectRatio(.70f).clip(RoundedCornerShape(22.dp))) {
+    BoxWithConstraints(modifier.fillMaxWidth().aspectRatio(.64f).clip(RoundedCornerShape(22.dp))) {
         Canvas(Modifier.fillMaxSize()) { drawPitch() }
         val w = constraints.maxWidth.toFloat(); val h = constraints.maxHeight.toFloat()
         val most = maxOf(lineup.a.size, lineup.b.size)
-        val size: Dp = when { most <= 7 -> 50.dp; most <= 9 -> 44.dp; else -> 38.dp }
+        val size: Dp = when { most <= 7 -> 44.dp; most <= 9 -> 40.dp; else -> 36.dp }
         val px = with(LocalDensity.current) { size.toPx() }
         val topPad = px * .62f; val bottomPad = px * .95f; val half = h / 2
         fun screen(isA: Boolean, p: Pair<Float, Float>): Offset {
@@ -79,7 +79,7 @@ fun Pitch(lineup: Lineup, players: Map<String, Player>, st: MatchSettings, modif
                 Column(Modifier.zIndex(if (active) 2f else 0f).offset { IntOffset((base.x + drag.x - px * .8f).roundToInt(), (base.y + drag.y - px / 2).roundToInt()) }
                     .width(size * 1.6f).semantics { contentDescription = nm }
                     .then(if (onDrop == null) Modifier else Modifier.pointerInput(id) {
-                        detectDragGestures(onDragStart = { active = true; haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
+                        detectDragGesturesAfterLongPress(onDragStart = { active = true; haptic.performHapticFeedback(HapticFeedbackType.LongPress) },
                             onDragEnd = { val (a, x, y) = side(curBase + drag); active = false; drag = Offset.Zero; curDrop?.invoke(id, a, x, y) },
                             onDragCancel = { active = false; drag = Offset.Zero }) { ch, d -> ch.consume(); drag += d }
                     }), horizontalAlignment = Alignment.CenterHorizontally) {
