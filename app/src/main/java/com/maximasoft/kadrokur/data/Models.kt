@@ -79,12 +79,14 @@ data class Player(
     val status: String = Rsvp.IN, val source: String = "app", val approved: Boolean = true,
     val pos: Pos = Pos.MID, val pos2: Pos? = null, val foot: String = "R", val age: Int = 0, val number: Int = 0,
     val skills: Skills = Skills(), val stats: Stats = Stats(),
-    val respondedAt: Long = 0L, val regular: Boolean = false
+    val respondedAt: Long = 0L, val regular: Boolean = false,
+    /** Last time the person answered, drives the organizer's notifications; [respondedAt] is the place in the queue. */
+    val changedAt: Long = 0L
 ) {
     fun toMap(): Map<String, Any?> = mapOf(
         "name" to name, "uid" to uid, "status" to status, "source" to source, "approved" to approved,
         "pos" to pos.name, "pos2" to pos2?.name, "foot" to foot, "age" to age, "number" to number,
-        "skills" to skills.toMap(), "stats" to stats.toMap(), "respondedAt" to respondedAt, "regular" to regular
+        "skills" to skills.toMap(), "stats" to stats.toMap(), "respondedAt" to respondedAt, "regular" to regular, "changedAt" to changedAt
     )
     companion object {
         fun from(id: String, m: Map<String, Any?>) = Player(
@@ -93,7 +95,7 @@ data class Player(
             (m["pos2"] as? String)?.let { Pos.of(it) }, m["foot"] as? String ?: "R",
             (m["age"] as? Number)?.toInt() ?: 0, (m["number"] as? Number)?.toInt() ?: 0,
             Skills.from(m["skills"]), Stats.from(m["stats"]),
-            (m["respondedAt"] as? Number)?.toLong() ?: 0L, m["regular"] as? Boolean ?: false
+            (m["respondedAt"] as? Number)?.toLong() ?: 0L, m["regular"] as? Boolean ?: false, (m["changedAt"] as? Number)?.toLong() ?: 0L
         )
     }
 }

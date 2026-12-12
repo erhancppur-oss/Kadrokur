@@ -265,7 +265,7 @@
     <string name="together">Together</string>
     <string name="apart">Apart</string>
     <string name="drag_hint">Press and hold a player, then drag. Drop on another player to swap them.</string>
-    <string name="ai_comment">AI comment</string>
+    <string name="ai_comment">Match preview</string>
     <string name="formation_of">Formation of %1$s</string>
     <string name="comparison">Comparison</string>
     <string name="strength">Strength</string>
@@ -277,7 +277,7 @@
     <string name="ai_keeper">%1$s has the better goalkeeper.</string>
     <string name="ai_equal">The teams are almost identical.</string>
     <string name="ai_close">A very close match is expected.</string>
-    <string name="ai_favourite">%1$s is a slight favourite with %2$d%%.</string>
+    <string name="ai_favourite">%1$s is the favourite with %2$d%%.</string>
     <string name="card_preview">Picture to share</string>
     <string name="look_turf">Turf</string>
     <string name="look_night">Night</string>

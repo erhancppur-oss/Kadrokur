@@ -364,7 +364,7 @@ channel_organizer	Organizer news	Organizatör bildirimleri
 notif_payment_title	Payment reported	Ödeme bildirimi
 notif_payment_text	%1$s paid for %2$s. Confirm it.	%1$s ödediğini bildirdi (%2$s). Onaylayın.
 notif_answers_title	New answers: %1$s	Yeni yanıtlar: %1$s
-notif_reminder_title	Match today at %1$s	Maç saati %1$s
+notif_reminder_title	Match at %1$s	Maç saati %1$s
 share_count	%1$d/%2$d players · %3$s	%1$d/%2$d kişi · %3$s
 share_price	%1$s per player	Kişi başı %1$s
 share_price_month	%1$s per player and month	Kişi başı aylık %1$s

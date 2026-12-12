@@ -29,7 +29,7 @@ service cloud.firestore {
         && d.size() <= 20;
     }
     function personalKeys() {
-      return ['name', 'pos', 'pos2', 'foot', 'age', 'number', 'skills', 'stats', 'uid', 'source', 'status', 'respondedAt'];
+      return ['name', 'pos', 'pos2', 'foot', 'age', 'number', 'skills', 'stats', 'uid', 'source', 'status', 'respondedAt', 'changedAt'];
     }
 
     match /config/{id} {
@@ -119,7 +119,7 @@ service cloud.firestore {
               && (!changed().hasAny(['status', 'respondedAt']) || (answersOpen() && (!changed().hasAny(['respondedAt']) || freshAnswer()))))
           // a name added by the organizer is taken over by its owner
           || (resource.data.uid == null && request.resource.data.uid == me() && answersOpen()
-              && changed().hasOnly(['uid', 'source', 'status', 'respondedAt'])
+              && changed().hasOnly(['uid', 'source', 'status', 'respondedAt', 'changedAt'])
               && (!changed().hasAny(['respondedAt']) || freshAnswer())));
         allow delete: if signed() && (resource.data.uid == me() || mAdmin());
       }

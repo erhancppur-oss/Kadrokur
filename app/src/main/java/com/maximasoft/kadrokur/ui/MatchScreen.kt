@@ -407,7 +407,7 @@ private fun PlayerSheet(ui: MatchUi, p: Player, onClose: () -> Unit) {
             PersonEditor(d) { d = it }
             BigButton(s(R.string.save), Icons.Rounded.Check, enabled = d.name.isNotBlank()) {
                 val now = ui.byId[p.id] ?: p // keep answers which arrived while the sheet was open
-                Repo.savePlayer(m.code, d.copy(name = d.name.trim(), status = now.status, respondedAt = now.respondedAt, approved = now.approved, uid = now.uid, source = now.source, regular = now.regular)); onClose() }
+                Repo.savePlayer(m.code, d.copy(name = d.name.trim(), status = now.status, respondedAt = now.respondedAt, changedAt = now.changedAt, approved = now.approved, uid = now.uid, source = now.source, regular = now.regular)); onClose() }
             if (ui.admin && m.status == MStatus.OPEN) TextButton({ del = true }, Modifier.fillMaxWidth()) { Text(s(R.string.remove_player), color = MaterialTheme.colorScheme.error) }
             Spacer(Modifier.height(16.dp))
         }

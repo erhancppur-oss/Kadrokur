@@ -201,7 +201,7 @@ fun ShareCards(ui: MatchUi, onClose: () -> Unit) {
     }
     ModalBottomSheet(onClose, sheetState = rememberModalBottomSheetState(true), containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(Modifier.height(400.dp), contentAlignment = Alignment.Center) { bmp?.let { androidx.compose.foundation.Image(it, s(R.string.card_preview), Modifier.fillMaxHeight().clip(RoundedCornerShape(18.dp))) } ?: CircularProgressIndicator() }
+            Box(Modifier.height(400.dp), contentAlignment = Alignment.Center) { bmp?.let { androidx.compose.foundation.Image(it, s(R.string.card_preview), Modifier.fillMaxHeight().aspectRatio(it.width / it.height.toFloat()).clip(RoundedCornerShape(18.dp))) } ?: CircularProgressIndicator() }
             Choice(Share.looks.indices.map { it to (s(listOf(R.string.look_turf, R.string.look_night, R.string.look_derby)[it]) + (if (it > 0 && !unlocked.value) " 🎬" else "")) }, look) { i ->
                 if (i == 0 || unlocked.value) look = i else c.activity()?.let { Ads.rewarded(it) { unlocked.value = true; look = i } } }
             WhatsAppButton(s(R.string.share_picture)) { file?.let { Share.send(c, Format.matchName(c, m) + "\n" + Share.matchLink(m.code), it) } }

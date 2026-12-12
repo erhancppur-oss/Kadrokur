@@ -92,7 +92,7 @@ private fun Group(g: Group, list: List<Player>?, onBack: () -> Unit, onEdit: () 
                 if (g.venue.isNotBlank()) Text(g.venue, color = Color.White.copy(alpha = .85f))
                 if (g.nextMatch != null && g.nextMatchAt + g.durationMin * 60_000L > System.currentTimeMillis()) {
                     Spacer(Modifier.height(14.dp))
-                    BigButton(s(R.string.open_next, Format.date(c, g.nextMatchAt)), Icons.Rounded.SportsSoccer) { onMatch(g.nextMatch) }
+                    BigButton(s(R.string.open_next, Format.dayMonth(c, g.nextMatchAt)), Icons.Rounded.SportsSoccer) { onMatch(g.nextMatch) }
                 }
             }
             if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())

@@ -265,7 +265,7 @@
     <string name="together">Aynı takım</string>
     <string name="apart">Ayrı takım</string>
     <string name="drag_hint">Oyuncuya basılı tutup sürükleyin. Başka oyuncunun üstüne bırakırsanız yer değiştirirler.</string>
-    <string name="ai_comment">Yapay zekâ yorumu</string>
+    <string name="ai_comment">Maç yorumu</string>
     <string name="formation_of">%1$s dizilişi</string>
     <string name="comparison">Karşılaştırma</string>
     <string name="strength">Güç</string>
@@ -277,7 +277,7 @@
     <string name="ai_keeper">%1$s kalede daha güvende.</string>
     <string name="ai_equal">İki takım neredeyse aynı güçte.</string>
     <string name="ai_close">Başa baş bir maç bekleniyor.</string>
-    <string name="ai_favourite">%1$s, %%%2$d ile biraz daha şanslı.</string>
+    <string name="ai_favourite">%1$s, %%%2$d ihtimalle favori.</string>
     <string name="card_preview">Paylaşılacak resim</string>
     <string name="look_turf">Çim</string>
     <string name="look_night">Gece</string>

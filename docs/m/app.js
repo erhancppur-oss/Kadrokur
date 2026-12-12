@@ -105,7 +105,7 @@ function body() {
 function hero(m, r) {
   const st = m.status === 'cancelled' ? L.cancelled : m.status === 'finished' ? L.finished : `${r.playing.length}/${r.cap}`;
   return h('section', { className: 'hero' }, h('div', { className: 'row' }, h('span', { className: 'pill lime' }, `${m.sizeA}v${m.sizeB}`), h('span', { className: 'grow' }), h('span', { className: 'pill' }, st)),
-    h('div', { className: 'time' }, time(m.startAt)), h('h1', {}, date(m.startAt)), h('p', { className: 'sub' }, [m.title, m.venue].filter(Boolean).join(' · ')), S.group ? h('p', { className: 'sub' }, '🔁 ' + S.group.name) : null);
+    h('div', { className: 'time' }, time(m.startAt)), h('h1', {}, date(m.startAt)), h('p', { className: 'sub' }, [m.title, m.venue].filter(Boolean).join(' · ')), S.group && S.group.name !== m.title ? h('p', { className: 'sub' }, '🔁 ' + S.group.name) : null);
 }
 
 function answer(m, r, mine) {
@@ -217,11 +217,11 @@ function send(m, r, mine, status) {
   if (!mine && !who && !name) { toast(L.nameFirst); return nameIn.focus(); }
   write(async () => {
     const later = s => status === 'in' && s !== 'in' ? { respondedAt: now } : {};
-    if (mine) await updateDoc(players(mine.id), { status, ...later(mine.status) });
-    else if (who) await updateDoc(players(who.id), { uid: S.me, source: 'web', status, ...later(who.status) });
+    if (mine) await updateDoc(players(mine.id), { status, changedAt: now, ...later(mine.status) });
+    else if (who) await updateDoc(players(who.id), { uid: S.me, source: 'web', status, changedAt: now, ...later(who.status) });
     else { store.set('person', JSON.stringify({ name, pos: posV }));
       await setDoc(players(S.me), { name, uid: S.me, status, source: 'web', approved: !m.settings.webApproval, pos: posV, pos2: null, foot: 'R', age: 0, number: 0,
-        skills: { speed: 5, tech: 5, shot: 5, defence: 5, stamina: 5, keeper: posV === 'GK' ? 7 : 5 }, stats: {}, respondedAt: now, regular: false }); }
+        skills: { speed: 5, tech: 5, shot: 5, defence: 5, stamina: 5, keeper: posV === 'GK' ? 7 : 5 }, stats: {}, respondedAt: now, changedAt: now, regular: false }); }
     if (!(m.memberIds || []).includes(S.me)) await updateDoc(doc(db, 'matches', m.code), { memberIds: arrayUnion(S.me) }).catch(e => console.warn('member', e));
   }, L.saved);
 }

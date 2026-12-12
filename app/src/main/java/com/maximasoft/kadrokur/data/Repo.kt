@@ -195,14 +195,14 @@ object Repo {
         val now = System.currentTimeMillis()
         val ref = db.document("matches/${m.code}")
         if (mine != null) {
-            val f = HashMap<String, Any?>(); f["status"] = status
+            val f = HashMap<String, Any?>(); f["status"] = status; f["changedAt"] = now
             // coming back to the list means going to the end of the line
             if (status == Rsvp.IN && mine.status != Rsvp.IN) f["respondedAt"] = now
             ref.collection("players").document(mine.id).update(f).watch()
         } else {
             // regular crews keep one id per person, so that statistics add up over the season
             val own = m.groupId?.let { g -> try { withTimeoutOrNull(4000) { groupPlayerOf(g, id) } } catch (e: Exception) { rethrowCancel(e); null } }
-            val pl = asPlayer(id, p, now, status).let { if (own != null) it.copy(stats = own.stats) else it }
+            val pl = asPlayer(id, p, now, status).copy(changedAt = now).let { if (own != null) it.copy(stats = own.stats) else it }
             ref.collection("players").document(id).set(pl.toMap()).watch()
         }
         if (id !in m.memberIds) ref.update("memberIds", FieldValue.arrayUnion(id)).watch()
@@ -447,7 +447,7 @@ object Repo {
     suspend fun paymentsSince(code: String, t: Long): List<Payment> =
         db.collection("matches/$code/payments").whereGreaterThan("updatedAt", t).get(Source.SERVER).await().map { Payment.from(it.id, it.data) }
     suspend fun answersSince(code: String, t: Long): List<Player> =
-        db.collection("matches/$code/players").whereGreaterThan("respondedAt", t).get(Source.SERVER).await().map { Player.from(it.id, it.data) }
+        db.collection("matches/$code/players").whereGreaterThan("changedAt", t).get(Source.SERVER).await().map { Player.from(it.id, it.data) }
     suspend fun remoteConfig(): Map<String, Any> = try { db.document("config/ai").get().await().data ?: emptyMap() } catch (e: Exception) { rethrowCancel(e); emptyMap() }
 
     // ---- plumbing --------------------------------------------------------------------------------------------------

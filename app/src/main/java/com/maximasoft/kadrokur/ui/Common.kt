@@ -110,6 +110,7 @@ object Format {
     private fun loc(c: Context): Locale = c.resources.configuration.locales[0]
     private fun f(c: Context, p: String, t: Long) = SimpleDateFormat(p, loc(c)).format(Date(t))
     fun date(c: Context, t: Long): String = f(c, if (loc(c).language == "tr") "d MMMM EEEE" else "EEEE, d MMMM", t)
+    fun dayMonth(c: Context, t: Long): String = f(c, "d MMMM", t)
     fun shortDate(c: Context, t: Long): String = f(c, "d MMM yyyy", t)
     fun day(c: Context, t: Long): String = f(c, "d", t)
     fun month(c: Context, t: Long): String = f(c, "MMM", t).uppercase(loc(c))
@@ -120,7 +121,7 @@ object Format {
         .replaceFirstChar { it.titlecase(loc(c)) }
     fun money(v: Int, currency: String): String = if (currency.length == 1 && currency != "₺") "$currency$v" else "$v $currency"
     fun matchName(c: Context, m: Match): String = m.title.ifBlank { c.getString(R.string.match_default_name, m.venue.ifBlank { m.format }) }
-    fun one(v: Double): String = "%.1f".format(Locale.getDefault(), v)
+    fun one(v: Double): String = "%.1f".format(androidx.appcompat.app.AppCompatDelegate.getApplicationLocales()[0] ?: Locale.getDefault(), v)
 
     fun countdown(c: Context, t: Long, now: Long): String {
         val d = t - now

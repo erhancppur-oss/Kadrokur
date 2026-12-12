@@ -79,7 +79,7 @@ class SyncWorker(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
                 val since = Prefs.seen(m.code)
                 if (since == 0L) { Prefs.markSeen(m.code); continue }
                 val pays = if (m.settings.payTracking && Prefs.notifyPayments) Repo.paymentsSince(m.code, since).filter { it.status == Pay.PENDING } else emptyList()
-                val news = if (Prefs.notifyAnswers) Repo.answersSince(m.code, since).filter { it.uid != me && it.source != "manual" } else emptyList()
+                val news = if (Prefs.notifyAnswers) Repo.answersSince(m.code, since).filter { it.uid != me } else emptyList()
                 if (pays.isNotEmpty()) {
                     val names = Repo.getPlayers(m.code).associateBy { it.id }
                     Notifier.payment(applicationContext, m, pays.mapNotNull { x -> names[x.id]?.takeIf { it.uid != me }?.name })
