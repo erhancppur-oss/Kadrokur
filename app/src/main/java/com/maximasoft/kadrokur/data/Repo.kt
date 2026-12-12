@@ -470,13 +470,17 @@ object Repo {
     private fun <T> Flow<String?>.flatMapLatestDoc(path: (String) -> String, f: (Map<String, Any?>) -> T): Flow<T?> =
         flatMapLatest { id -> if (id == null) flowOf(null) else doc(path(id), f).map { (it as? Doc.Ok)?.value } }
 
+    /** An empty answer from the cache only means "not loaded yet": it is held back until the server answers or a few seconds pass. */
     private fun <T> list(q: Query, quiet: Boolean = false, f: (QueryDocumentSnapshot) -> T): Flow<List<T>> = callbackFlow {
-        val reg = q.addSnapshotListener { s, e ->
+        var wait: Job? = null
+        val reg = q.addSnapshotListener(MetadataChanges.INCLUDE) { s, e ->
+            wait?.cancel()
             if (e != null) { if (!quiet) Log.w(TAG, "listen", e); trySend(emptyList()) }
+            else if (s != null && s.isEmpty && s.metadata.isFromCache) wait = launch { delay(4000); send(emptyList()) }
             else if (s != null) trySend(s.mapNotNull { try { f(it) } catch (x: Exception) { report(x); null } })
         }
         awaitClose { reg.remove() }
-    }
+    }.distinctUntilChanged()
 
     private fun Task<*>.watch() { addOnFailureListener { report(it) } }
 

@@ -1,5 +1,6 @@
 package com.maximasoft.kadrokur.ui
 
+import androidx.compose.ui.platform.LocalDensity
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
@@ -269,7 +270,7 @@ fun Shirt(color: Color, label: String, size: Dp, modifier: Modifier = Modifier, 
             drawPath(p, Brush.verticalGradient(listOf(lerp(color, Color.White, .16f), color, lerp(color, Color.Black, .22f))))
             drawPath(p, if (glow) Lime else Color.White.copy(alpha = .85f), style = Stroke(this.size.width * (if (glow) .07f else .035f)))
         }
-        Text(label, color = onColor(color), fontSize = (size.value * .34f).sp, fontWeight = FontWeight.Black, fontFamily = Sport, maxLines = 1, modifier = Modifier.padding(top = size * .06f))
+        Text(label, color = onColor(color), fontSize = with(LocalDensity.current) { (size * .34f).toSp() }, fontWeight = FontWeight.Black, fontFamily = Sport, maxLines = 1, modifier = Modifier.padding(top = size * .06f))
     }
 }
 

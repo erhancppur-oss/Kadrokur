@@ -65,7 +65,7 @@ private fun ScoreBoard(ui: MatchUi, r: MatchResult) {
                 Text(shortName(ui.names[id] ?: "?") + (if (g > 0) "  ⚽$g" else "") + (if (x > 0) "  👟$x" else ""), color = Color.White.copy(alpha = .92f), style = MaterialTheme.typography.bodyMedium) } }
             side(a, Alignment.Start); side(b, Alignment.End)
         }
-        r.mvp?.let { ui.names[it] }?.let { Spacer(Modifier.height(12.dp)); Pill("⭐ " + s(R.string.mvp) + ": " + it, Color(0xFFFFC857), Color(0xFF3B2900)) }
+        r.mvp?.let { ui.names[it] }?.let { Spacer(Modifier.height(12.dp)); Pill("★ " + s(R.string.mvp) + ": " + it, Color(0xFFFFC857), Color(0xFF3B2900)) }
     }
 }
 

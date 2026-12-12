@@ -1,5 +1,8 @@
 package com.maximasoft.kadrokur.ui
 
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -100,10 +103,13 @@ private fun MatchLoaded(m: Match, onBack: () -> Unit, onEdit: () -> Unit, onLine
         }
     }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
-            PrimaryTabRow(tab, containerColor = MaterialTheme.colorScheme.background) {
+            val tabs: @Composable () -> Unit = {
                 listOf(R.string.tab_info, R.string.tab_players, R.string.tab_lineup, R.string.tab_result).forEachIndexed { i, t ->
                     Tab(tab == i, { tab = i }, unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant, text = { OneLine(s(t), style = MaterialTheme.typography.labelLarge) }) }
             }
+            // four equal tabs need about 350 dp at the normal text size; otherwise they scroll
+            if (LocalConfiguration.current.screenWidthDp / LocalDensity.current.fontScale >= 350) PrimaryTabRow(tab, containerColor = MaterialTheme.colorScheme.background, tabs = tabs)
+            else PrimaryScrollableTabRow(tab, containerColor = MaterialTheme.colorScheme.background, edgePadding = 0.dp, minTabWidth = 72.dp, tabs = tabs)
             if (players == null) Loading() else when (tab) {
                 0 -> InfoTab(ui)
                 1 -> PlayersTab(ui)
@@ -286,8 +292,8 @@ private fun PlayersTab(ui: MatchUi) {
 
 @Composable
 private fun Count(label: String, v: String, color: Color, modifier: Modifier) {
-    Column(modifier.background(color.copy(alpha = .16f), RoundedCornerShape(16.dp)).padding(6.dp, 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(v, style = MaterialTheme.typography.titleLarge); OneLine(label, style = MaterialTheme.typography.labelSmall)
+    Column(modifier.background(color.copy(alpha = .16f), RoundedCornerShape(16.dp)).padding(2.dp, 10.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(v, style = MaterialTheme.typography.titleLarge, maxLines = 1, softWrap = false, overflow = TextOverflow.Visible); OneLine(label, style = MaterialTheme.typography.labelSmall)
     }
 }
 

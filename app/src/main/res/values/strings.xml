@@ -38,7 +38,7 @@
     <string name="home_sub">Ready for the next match?</string>
     <string name="home_sub_empty">Create a match or join with a code.</string>
     <string name="next_match">NEXT MATCH</string>
-    <string name="create_match">Create match</string>
+    <string name="create_match">New match</string>
     <string name="join_code">Join with code</string>
     <string name="upcoming">Upcoming</string>
     <string name="past">Past matches</string>

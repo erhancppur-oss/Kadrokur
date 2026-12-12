@@ -50,12 +50,14 @@ import kotlin.math.roundToInt
 /** Portrait pitch: side A defends the bottom goal, side B the top one. */
 @Composable
 fun Pitch(lineup: Lineup, players: Map<String, Player>, st: MatchSettings, modifier: Modifier = Modifier, highlight: String? = null, onDrop: ((String, Boolean, Float, Float) -> Unit)? = null) {
-    BoxWithConstraints(modifier.fillMaxWidth().aspectRatio(.64f).clip(RoundedCornerShape(22.dp))) {
+    Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { BoxWithConstraints(Modifier.widthIn(max = 520.dp).fillMaxWidth().aspectRatio(.64f).clip(RoundedCornerShape(22.dp))) {
         Canvas(Modifier.fillMaxSize()) { drawPitch() }
         val w = constraints.maxWidth.toFloat(); val h = constraints.maxHeight.toFloat()
         val most = maxOf(lineup.a.size, lineup.b.size)
-        val size: Dp = when { most <= 7 -> 44.dp; most <= 9 -> 40.dp; else -> 36.dp }
+        // scaled with the pitch, so the rows never overlap on small phones
+        val size: Dp = (when { most <= 7 -> 44.dp; most <= 9 -> 40.dp; else -> 36.dp }) * (maxWidth / 372.dp).coerceIn(.6f, 1.25f)
         val px = with(LocalDensity.current) { size.toPx() }
+        val nameSize = with(LocalDensity.current) { (if (most > 8) 9.dp else 10.dp).toSp() }; val nameLine = with(LocalDensity.current) { 13.dp.toSp() }
         val topPad = px * .62f; val bottomPad = px * .95f; val half = h / 2
         fun screen(isA: Boolean, p: Pair<Float, Float>): Offset {
             val x = (if (isA) p.first else 1 - p.first) * w
@@ -85,11 +87,11 @@ fun Pitch(lineup: Lineup, players: Map<String, Player>, st: MatchSettings, modif
                     }), horizontalAlignment = Alignment.CenterHorizontally) {
                     Shirt(color, p?.number?.takeIf { it > 0 }?.toString() ?: initials(nm), if (active) size * 1.15f else size, glow = active || id == highlight)
                     Box(Modifier.background(Color.Black.copy(alpha = .58f), CircleShape).padding(horizontal = 6.dp, vertical = 1.dp)) {
-                        OneLine(shortName(nm), style = MaterialTheme.typography.labelSmall.copy(fontSize = if (most > 8) 9.sp else 10.sp, lineHeight = 13.sp, fontWeight = FontWeight.Bold), color = Color.White) }
+                        OneLine(shortName(nm), style = MaterialTheme.typography.labelSmall.copy(fontSize = nameSize, lineHeight = nameLine, fontWeight = FontWeight.Bold), color = Color.White) }
                 }
             }
         }
-    }
+    } }
 }
 
 @Composable

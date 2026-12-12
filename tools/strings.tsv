@@ -35,7 +35,7 @@ hello	Hi %1$s!	Merhaba %1$s!
 home_sub	Ready for the next match?	Sıradaki maça hazır mısın?
 home_sub_empty	Create a match or join with a code.	Maç oluştur veya kodla katıl.
 next_match	NEXT MATCH	SIRADAKİ MAÇ
-create_match	Create match	Maç oluştur
+create_match	New match	Maç oluştur
 join_code	Join with code	Kodla katıl
 upcoming	Upcoming	Yaklaşan maçlar
 past	Past matches	Geçmiş maçlar

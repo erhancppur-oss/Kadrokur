@@ -197,7 +197,7 @@ function proposals(m, mine) {
 function links(m) {
   const android = /Android/i.test(navigator.userAgent), path = `erhancppur-oss.github.io/Kadrokur/m?m=${m.code}`;
   if (!android && !APP_LIVE) return null;
-  return h('section', { className: 'card' }, android ? h('a', { className: 'btn soft', href: `intent://${path}#Intent;scheme=https;package=${PKG};${APP_LIVE ? 'S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';' : ''}end` }, '📱 ' + L.openApp) : null, APP_LIVE ? h('a', { className: 'btn soft', href: PLAY }, L.getApp) : null);
+  return h('section', { className: 'card' }, android ? h('a', { className: 'btn soft', href: `intent://${path}#Intent;scheme=https;package=${PKG};S.browser_fallback_url=${encodeURIComponent(APP_LIVE ? PLAY : location.href)};end` }, '📱 ' + L.openApp) : null, APP_LIVE ? h('a', { className: 'btn soft', href: PLAY }, L.getApp) : null);
 }
 
 // ---- writing -------------------------------------------------------------------------------------------------------
