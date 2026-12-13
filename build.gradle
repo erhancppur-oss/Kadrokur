@@ -5,7 +5,7 @@ plugins {
     id 'com.google.firebase.crashlytics' version '3.0.6' apply false
 }
 
-// The JVM cannot start unit tests from a folder whose name has a Turkish letter ("Halı Saha"): -PoutDir=C:/path moves the output.
+// The JVM cannot start unit tests from a folder whose name has a non-ASCII letter: -PoutDir=C:/path moves the output.
 if (project.hasProperty('outDir')) {
     subprojects { layout.buildDirectory = file("${rootProject.property('outDir')}/${name}") }
 }

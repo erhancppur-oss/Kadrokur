@@ -4,4 +4,4 @@ Android app (Kotlin, Jetpack Compose, Firebase) for amateur football: create a m
 
 - `app/` Android app, `docs/` GitHub Pages site (web answers, privacy, deletion), `firestore.rules` security rules
 - `tools/strings.py` generates both language files from `tools/strings.tsv`, `tools/art.py` draws the icon and store pictures
-- Unit tests from a folder with a Turkish letter in its path: `gradlew testDebugUnitTest -PoutDir=C:/some/ascii/path`
+- Unit tests: `gradlew testDebugUnitTest` (from a folder with a non-ASCII letter in its path add `-PoutDir=C:/some/ascii/path`)
