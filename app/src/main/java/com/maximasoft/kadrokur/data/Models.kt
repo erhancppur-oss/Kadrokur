@@ -188,7 +188,7 @@ data class Match(
     val startAt: Long = 0L, val durationMin: Int = 60, val sizeA: Int = 7, val sizeB: Int = 7,
     val price: Int = 0, val monthlyFee: Boolean = false, val currency: String = "₺", val note: String = "",
     val status: String = MStatus.OPEN, val settings: MatchSettings = MatchSettings(),
-    val lineup: Lineup = Lineup(), val result: MatchResult? = null
+    val lineup: Lineup = Lineup(), val result: MatchResult? = null, val blockedIds: List<String> = emptyList()
 ) {
     val capacity: Int get() = sizeA + sizeB
     val format: String get() = "${sizeA}v${sizeB}"
@@ -200,7 +200,7 @@ data class Match(
         "memberIds" to memberIds, "proposerIds" to proposerIds, "groupId" to groupId, "venue" to venue,
         "mapsUrl" to mapsUrl, "startAt" to startAt, "durationMin" to durationMin, "sizeA" to sizeA, "sizeB" to sizeB,
         "price" to price, "monthlyFee" to monthlyFee, "currency" to currency, "note" to note, "status" to status,
-        "settings" to settings.toMap(), "lineup" to lineup.toMap(), "result" to result?.toMap()
+        "settings" to settings.toMap(), "lineup" to lineup.toMap(), "result" to result?.toMap(), "blockedIds" to blockedIds
     )
     companion object {
         fun from(code: String, m: Map<String, Any?>) = Match(
@@ -211,7 +211,7 @@ data class Match(
             (m["sizeB"] as? Number)?.toInt() ?: 7, (m["price"] as? Number)?.toInt() ?: 0,
             m["monthlyFee"] as? Boolean ?: false, m["currency"] as? String ?: "₺", m["note"] as? String ?: "",
             m["status"] as? String ?: MStatus.OPEN, MatchSettings.from(m["settings"]), Lineup.from(m["lineup"]),
-            MatchResult.from(m["result"])
+            MatchResult.from(m["result"]), strings(m["blockedIds"])
         )
     }
 }
@@ -224,7 +224,7 @@ data class Group(
     val endDate: Long = 0L, val venue: String = "", val mapsUrl: String = "", val durationMin: Int = 60,
     val sizeA: Int = 7, val sizeB: Int = 7, val price: Int = 0, val monthlyFee: Boolean = false,
     val currency: String = "₺", val note: String = "", val settings: MatchSettings = MatchSettings(),
-    val nextMatch: String? = null, val nextMatchAt: Long = 0L
+    val nextMatch: String? = null, val nextMatchAt: Long = 0L, val blockedIds: List<String> = emptyList()
 ) {
     fun isAdmin(uid: String?) = uid != null && uid in adminIds
     fun toMap(): Map<String, Any?> = mapOf(
@@ -232,7 +232,7 @@ data class Group(
         "weekly" to weekly, "weekday" to weekday, "minuteOfDay" to minuteOfDay, "endDate" to endDate, "venue" to venue,
         "mapsUrl" to mapsUrl, "durationMin" to durationMin, "sizeA" to sizeA, "sizeB" to sizeB, "price" to price,
         "monthlyFee" to monthlyFee, "currency" to currency, "note" to note, "settings" to settings.toMap(),
-        "nextMatch" to nextMatch, "nextMatchAt" to nextMatchAt
+        "nextMatch" to nextMatch, "nextMatchAt" to nextMatchAt, "blockedIds" to blockedIds
     )
     companion object {
         fun from(id: String, m: Map<String, Any?>): Group {
@@ -243,7 +243,7 @@ data class Group(
                 i("minuteOfDay", 1260), (m["endDate"] as? Number)?.toLong() ?: 0L, m["venue"] as? String ?: "",
                 m["mapsUrl"] as? String ?: "", i("durationMin", 60), i("sizeA", 7), i("sizeB", 7), i("price", 0),
                 m["monthlyFee"] as? Boolean ?: false, m["currency"] as? String ?: "₺", m["note"] as? String ?: "",
-                MatchSettings.from(m["settings"]), m["nextMatch"] as? String, (m["nextMatchAt"] as? Number)?.toLong() ?: 0L
+                MatchSettings.from(m["settings"]), m["nextMatch"] as? String, (m["nextMatchAt"] as? Number)?.toLong() ?: 0L, strings(m["blockedIds"])
             )
         }
     }

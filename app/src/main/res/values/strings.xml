@@ -380,4 +380,17 @@
     <string name="share_pay_link">Tell us when you paid:</string>
     <string name="err_venue">Type the name of the pitch</string>
     <string name="err_team_name">Type a team name</string>
+    <string name="unblock_all">Remove blocks</string>
+    <string name="block_player">Block player</string>
+    <string name="block_player_text">%1$s is removed from this match and from the weekly team, and can no longer answer.</string>
+    <string name="block">Block</string>
+    <string name="report">Report</string>
+    <string name="report_text">Reports go to the developer, not to the organizer. Your name is not included.</string>
+    <string name="report_user">Offensive or false name or text</string>
+    <string name="report_ai">Unsuitable AI comment</string>
+    <string name="report_other">Something else</string>
+    <string name="report_detail">Details (optional)</string>
+    <string name="report_sent">Thank you, your report is sent.</string>
+    <string name="report_failed">Not sent. Check your connection.</string>
+    <string name="send">Send</string>
 </resources>

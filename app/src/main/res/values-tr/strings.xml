@@ -380,4 +380,17 @@
     <string name="share_pay_link">Ödeyince buradan bildir:</string>
     <string name="err_venue">Halı sahanın adını yazın</string>
     <string name="err_team_name">Takım adını yazın</string>
+    <string name="unblock_all">Engelleri kaldır</string>
+    <string name="block_player">Oyuncuyu engelle</string>
+    <string name="block_player_text">%1$s bu maçtan ve haftalık takımdan çıkarılır, bir daha yanıt veremez.</string>
+    <string name="block">Engelle</string>
+    <string name="report">Bildir</string>
+    <string name="report_text">Bildirimler organizatöre değil geliştiriciye gider. Adınız eklenmez.</string>
+    <string name="report_user">Rahatsız edici veya sahte isim ya da yazı</string>
+    <string name="report_ai">Uygunsuz yapay zekâ yorumu</string>
+    <string name="report_other">Başka bir konu</string>
+    <string name="report_detail">Ayrıntı (isteğe bağlı)</string>
+    <string name="report_sent">Teşekkürler, bildiriminiz gönderildi.</string>
+    <string name="report_failed">Gönderilemedi. Bağlantınızı kontrol edin.</string>
+    <string name="send">Gönder</string>
 </resources>

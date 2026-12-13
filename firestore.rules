@@ -11,10 +11,13 @@ service cloud.firestore {
     function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
 
     // Adds or removes nobody but the signed-in user.
+    // People an organizer blocked can neither answer nor join again.
+    function blockedIn(d) { return me() in d.get('blockedIds', []); }
     function onlyMyMembership() {
       let before = resource.data.memberIds.toSet();
       let after = request.resource.data.memberIds.toSet();
       return changed().hasOnly(['memberIds'])
+        && (!blockedIn(resource.data) || !(me() in after))
         && after.size() <= 300
         && after.difference(before).hasOnly([me()])
         && before.difference(after).hasOnly([me()])
@@ -36,6 +39,13 @@ service cloud.firestore {
       allow get: if true;
     }
 
+    // Reports of offensive names, notes or AI comments: anyone may send one, only the developer reads them in the console.
+    match /reports/{id} {
+      allow create: if signed() && request.resource.data.keys().hasOnly(['code', 'reason', 'text', 'at'])
+        && str(request.resource.data.code, 6) && request.resource.data.reason in ['user', 'ai', 'other']
+        && str(request.resource.data.text, 500) && request.resource.data.at == request.time;
+    }
+
     match /users/{uid} {
       allow read, delete: if signed() && me() == uid;
       allow create, update: if signed() && me() == uid
@@ -49,7 +59,7 @@ service cloud.firestore {
         return str(d.name, 60) && str(d.venue, 100) && str(d.mapsUrl, 500) && str(d.note, 500)
           && d.ownerId in d.adminIds && d.adminIds.size() <= 10 && d.memberIds.size() <= 300
           && d.sizeA is int && d.sizeA >= 2 && d.sizeA <= 11 && d.sizeB is int && d.sizeB >= 2 && d.sizeB <= 11
-          && d.settings is map && d.size() <= 30;
+          && d.get('blockedIds', []).size() <= 100 && d.settings is map && d.size() <= 30;
       }
 
       allow get: if signed();
@@ -64,10 +74,10 @@ service cloud.firestore {
       match /players/{pid} {
         allow read: if signed();
         allow create: if signed() && validPerson(request.resource.data) && (gAdmin()
-          || (pid == me() && request.resource.data.uid == me() && request.resource.data.regular == false));
+          || (!blockedIn(g()) && pid == me() && request.resource.data.uid == me() && request.resource.data.regular == false));
         allow update: if signed() && validPerson(request.resource.data) && (gAdmin()
           || (resource.data.uid == me() && request.resource.data.uid == me() && changed().hasOnly(personalKeys()))
-          || (resource.data.uid == null && request.resource.data.uid == me() && changed().hasOnly(['uid'])));
+          || (!blockedIn(g()) && resource.data.uid == null && request.resource.data.uid == me() && changed().hasOnly(['uid'])));
         allow delete: if signed() && (resource.data.uid == me() || gAdmin());
       }
     }
@@ -76,7 +86,7 @@ service cloud.firestore {
       function m() { return getAfter(/databases/$(db)/documents/matches/$(code)).data; }
       function mAdmin() { return signed() && me() in m().adminIds; }
       function answersOpen() {
-        return m().status == 'open'
+        return m().status == 'open' && !blockedIn(m())
           && request.time.toMillis() < m().startAt - m().settings.deadlineHours * 3600000;
       }
       function ownsPlayer(pid) {
@@ -88,7 +98,7 @@ service cloud.firestore {
           && d.organizerId in d.adminIds && d.adminIds.size() <= 10 && d.memberIds.size() <= 300
           && d.startAt is int && d.status in ['open', 'finished', 'cancelled']
           && d.sizeA is int && d.sizeA >= 2 && d.sizeA <= 11 && d.sizeB is int && d.sizeB >= 2 && d.sizeB <= 11
-          && d.settings is map && d.lineup is map && d.size() <= 30;
+          && d.get('blockedIds', []).size() <= 100 && d.settings is map && d.lineup is map && d.size() <= 30;
       }
 
       allow get: if signed();
@@ -141,14 +151,14 @@ service cloud.firestore {
             || (m().settings.proposals == 'selected' && me() in m().proposerIds) || mAdmin();
         }
         allow read: if signed();
-        allow create, update: if signed() && uid == me() && me() in m().memberIds && m().status == 'open' && mayPropose()
+        allow create, update: if signed() && uid == me() && me() in m().memberIds && !blockedIn(m()) && m().status == 'open' && mayPropose()
           && str(request.resource.data.name, 40) && request.resource.data.lineup is map && request.resource.data.size() <= 4;
         allow delete: if signed() && (uid == me() || mAdmin());
       }
 
       match /votes/{uid} {
         allow read: if signed();
-        allow create, update: if signed() && uid == me() && m().status == 'open' && m().settings.voting
+        allow create, update: if signed() && uid == me() && !blockedIn(m()) && m().status == 'open' && m().settings.voting
           && str(request.resource.data.p, 128) && request.resource.data.size() == 1;
         allow delete: if signed() && (uid == me() || mAdmin());
       }

@@ -1,5 +1,7 @@
 package com.maximasoft.kadrokur.ui
 
+import kotlinx.coroutines.launch
+import android.widget.Toast
 import androidx.compose.ui.platform.LocalDensity
 import android.app.Activity
 import android.content.Context
@@ -247,6 +249,25 @@ fun Loading() = Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center)
 fun Confirm(title: String, text: String, yes: String, danger: Boolean = false, onYes: () -> Unit, onNo: () -> Unit) {
     AlertDialog(onNo, confirmButton = { TextButton({ onNo(); onYes() }) { Text(yes, color = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary) } },
         dismissButton = { TextButton(onNo) { Text(s(R.string.cancel)) } }, title = { Text(title) }, text = { Text(text) })
+}
+
+/** Lets anybody tell the developer about an offensive name or text, or a wrong AI comment. */
+@Composable
+fun ReportDialog(code: String, onClose: () -> Unit) {
+    val c = LocalContext.current; val scope = rememberCoroutineScope()
+    var reason by remember { mutableStateOf("user") }; var text by remember { mutableStateOf("") }; var busy by remember { mutableStateOf(false) }
+    val ok = s(R.string.report_sent); val bad = s(R.string.report_failed)
+    AlertDialog({ if (!busy) onClose() }, title = { Text(s(R.string.report)) }, text = {
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            Text(s(R.string.report_text), style = MaterialTheme.typography.bodyMedium)
+            listOf("user" to R.string.report_user, "ai" to R.string.report_ai, "other" to R.string.report_other).forEach { (k, t) ->
+                Row(Modifier.fillMaxWidth().clickable { reason = k }, verticalAlignment = Alignment.CenterVertically) { RadioButton(reason == k, { reason = k }); Text(s(t)) }
+            }
+            OutlinedTextField(text, { text = it.take(500) }, Modifier.fillMaxWidth(), label = { Text(s(R.string.report_detail)) }, minLines = 2, maxLines = 4)
+        }
+    }, confirmButton = { TextButton({ busy = true; scope.launch { val sent = Repo.reportContent(code, reason, text.trim()); busy = false
+        Toast.makeText(c, if (sent) ok else bad, Toast.LENGTH_LONG).show(); if (sent) onClose() } }, enabled = !busy) { Text(s(R.string.send)) } },
+        dismissButton = { TextButton(onClose, enabled = !busy) { Text(s(R.string.cancel)) } })
 }
 
 // ---- football drawings ---------------------------------------------------------------------------------------------

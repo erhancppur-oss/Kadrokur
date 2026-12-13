@@ -377,3 +377,16 @@ share_pay_reminder	Open payment: %1$s per player	Ödemesi beklenenler (kişi ba�
 share_pay_link	Tell us when you paid:	Ödeyince buradan bildir:
 err_venue	Type the name of the pitch	Halı sahanın adını yazın
 err_team_name	Type a team name	Takım adını yazın
+unblock_all	Remove blocks	Engelleri kaldır
+block_player	Block player	Oyuncuyu engelle
+block_player_text	%1$s is removed from this match and from the weekly team, and can no longer answer.	%1$s bu maçtan ve haftalık takımdan çıkarılır, bir daha yanıt veremez.
+block	Block	Engelle
+report	Report	Bildir
+report_text	Reports go to the developer, not to the organizer. Your name is not included.	Bildirimler organizatöre değil geliştiriciye gider. Adınız eklenmez.
+report_user	Offensive or false name or text	Rahatsız edici veya sahte isim ya da yazı
+report_ai	Unsuitable AI comment	Uygunsuz yapay zekâ yorumu
+report_other	Something else	Başka bir konu
+report_detail	Details (optional)	Ayrıntı (isteğe bağlı)
+report_sent	Thank you, your report is sent.	Teşekkürler, bildiriminiz gönderildi.
+report_failed	Not sent. Check your connection.	Gönderilemedi. Bağlantınızı kontrol edin.
+send	Send	Gönder

@@ -59,7 +59,7 @@ def check(name, status, ok):
 def main():
     org, ali, eve = User(), User(), User()
     rnd = lambda: "T" + "".join(random.choices(string.ascii_uppercase, k=5))
-    c, g, w = rnd(), rnd(), rnd(); M, G = f"matches/{c}", f"groups/{g}"
+    c, g, w, b = rnd(), rnd(), rnd(), rnd(); M, G = f"matches/{c}", f"groups/{g}"
     try:
         check("organizer creates a match with players", org.commit(put(M, match(org)), put(f"{M}/players/{org.id}", person("Org", org.id)), put(f"{M}/players/man1", person("Veli", None, source="manual"))), True)
         check("creating a match for someone else", eve.commit(put(f"matches/{rnd()}", match(org))), False)
@@ -99,6 +99,14 @@ def main():
         check("others read a rating", eve.get(f"{M}/ratings/{ali.id}"), False)
         check("organizer reads the ratings", org.get(f"{M}/ratings"), True)
         check("answer after the end", ali.commit(upd(f"{M}/players/{ali.id}", status="out")), False)
+        # blocking and reports
+        check("organizer blocks a visitor", org.commit(put(f"matches/{b}", match(org)), upd(f"matches/{b}", blockedIds=[eve.id])), True)
+        check("blocked visitor answers", eve.commit(put(f"matches/{b}/players/{eve.id}", person("Eve", eve.id))), False)
+        check("blocked visitor becomes a member", eve.commit(union(f"matches/{b}", eve.id)), False)
+        check("another player still answers", ali.commit(put(f"matches/{b}/players/{ali.id}", person("Ali", ali.id))), True)
+        check("player blocks somebody", ali.commit(upd(f"matches/{b}", blockedIds=[org.id])), False)
+        check("report with extra data", eve.commit(put(f"reports/{b}", {"code": b, "reason": "user", "text": "", "by": eve.id})), False)
+        check("reports cannot be read", eve.get(f"reports/{b}"), False)
         # approval and deadline
         check("match with web approval", org.commit(put(f"matches/{w}", match(org, settings={"webApproval": True, "deadlineHours": 1}))), True)
         check("web answer pretending to be approved", eve.commit(put(f"matches/{w}/players/{eve.id}", person("Eve", eve.id, source="web"))), False)
@@ -120,9 +128,9 @@ def main():
         check("profile of others", eve.get(f"users/{ali.id}"), False)
         check("delete the match of others", ali.commit(rm(M)), False)
     finally:
-        for p in (f"{M}/players/{org.id}", f"{M}/players/{ali.id}", f"{M}/players/man1", f"{M}/payments/{ali.id}", f"{M}/proposals/{ali.id}", f"{M}/votes/{eve.id}", f"{M}/ratings/{ali.id}", f"matches/{w}/players/{eve.id}",
+        for p in (f"{M}/players/{org.id}", f"{M}/players/{ali.id}", f"{M}/players/man1", f"{M}/payments/{ali.id}", f"{M}/proposals/{ali.id}", f"{M}/votes/{eve.id}", f"{M}/ratings/{ali.id}", f"matches/{w}/players/{eve.id}", f"matches/{b}/players/{ali.id}",
                   f"{G}/players/{org.id}", f"{G}/players/{eve.id}", f"{G}/players/m2"): org.commit(rm(p))
-        check("organizer deletes everything", org.commit(rm(M), rm(f"matches/{w}"), rm(G)), True); ali.commit(rm(f"users/{ali.id}"))
+        check("organizer deletes everything", org.commit(rm(M), rm(f"matches/{w}"), rm(f"matches/{b}"), rm(G)), True); ali.commit(rm(f"users/{ali.id}"))
         for u in (org, ali, eve): u.gone()
     print("all good" if not bad else f"{bad} problem(s)"); sys.exit(bool(bad))
 

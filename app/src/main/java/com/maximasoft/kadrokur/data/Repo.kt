@@ -236,6 +236,31 @@ object Repo {
     fun savePlayer(code: String, p: Player) { db.document("matches/$code/players/${p.id}").set(p.toMap()).watch() }
     fun releaseClaim(code: String, p: Player) { db.document("matches/$code/players/${p.id}").update("uid", null).watch() }
 
+    /** Takes the person out of the match and, for a regular crew, out of the team; the rules refuse further answers. */
+    fun blockPlayer(m: Match, p: Player) {
+        val uid = p.uid ?: return
+        val out = mapOf("blockedIds" to FieldValue.arrayUnion(uid), "memberIds" to FieldValue.arrayRemove(uid))
+        val b = db.batch()
+        b.update(db.document("matches/${m.code}"), out + ("proposerIds" to FieldValue.arrayRemove(uid)))
+        b.delete(db.document("matches/${m.code}/players/${p.id}"))
+        b.delete(db.document("matches/${m.code}/payments/${p.id}"))
+        b.delete(db.document("matches/${m.code}/proposals/$uid"))
+        b.commit().watch()
+        m.groupId?.let { g ->
+            db.batch().update(db.document("groups/$g"), out).delete(db.document("groups/$g/players/${p.id}")).commit()
+                .addOnFailureListener { Log.w(TAG, "block in team", it) } // not an organizer of the team
+        }
+    }
+
+    fun unblockAll(m: Match) {
+        db.document("matches/${m.code}").update("blockedIds", emptyList<String>()).watch()
+        m.groupId?.let { g -> db.document("groups/$g").update("blockedIds", emptyList<String>()).addOnFailureListener { Log.w(TAG, "unblock in team", it) } }
+    }
+
+    suspend fun reportContent(code: String, reason: String, text: String): Boolean = try {
+        withTimeout(10_000) { db.collection("reports").add(mapOf("code" to code, "reason" to reason, "text" to text.take(500), "at" to FieldValue.serverTimestamp())).await() }; true
+    } catch (e: TimeoutCancellationException) { false } catch (e: Exception) { rethrowCancel(e); Log.w(TAG, "report", e); false }
+
     fun removePlayer(m: Match, p: Player) {
         val b = db.batch()
         b.delete(db.document("matches/${m.code}/players/${p.id}"))
@@ -391,6 +416,8 @@ object Repo {
 
     suspend fun openNext(g: Group, after: Long): String? {
         val id = me ?: return null
+        // a team that was just created or edited has to reach the server first
+        withTimeoutOrNull(20_000) { db.waitForPendingWrites().await(); true } ?: return null
         val at = StatsEngine.nextKickoff(g.weekday, g.minuteOfDay, after)
         if (g.endDate in 1 until at) return null
         val roster = db.collection("groups/${g.id}/players").get(Source.SERVER).await().map { Player.from(it.id, it.data) }
@@ -405,7 +432,7 @@ object Repo {
         val code = newCode()
         val m = Match(code, g.name, g.ownerId, g.ownerName, g.adminIds, (g.memberIds + relinked.mapNotNull { it.uid }).distinct().take(300),
             groupId = g.id, venue = g.venue, mapsUrl = g.mapsUrl, startAt = at, durationMin = g.durationMin, sizeA = g.sizeA, sizeB = g.sizeB,
-            price = g.price, monthlyFee = g.monthlyFee, currency = g.currency, note = g.note, settings = g.settings)
+            price = g.price, monthlyFee = g.monthlyFee, currency = g.currency, note = g.note, settings = g.settings, blockedIds = g.blockedIds)
         return db.runTransaction { t ->
             val ref = db.document("groups/${g.id}")
             val cur = t.get(ref)

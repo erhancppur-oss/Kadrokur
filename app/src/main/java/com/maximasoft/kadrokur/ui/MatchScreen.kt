@@ -97,6 +97,8 @@ private fun MatchLoaded(m: Match, onBack: () -> Unit, onEdit: () -> Unit, onLine
                     if (m.status == MStatus.OPEN) item(R.string.cancel_match, Icons.Rounded.EventBusy) { ask = "cancel" }
                     if (m.status == MStatus.CANCELLED) item(R.string.reopen_match, Icons.Rounded.EventAvailable) { Repo.updateMatch(m, mapOf("status" to MStatus.OPEN)) }
                 }
+                if (admin && m.blockedIds.isNotEmpty()) item(R.string.unblock_all, Icons.Rounded.LockOpen) { Repo.unblockAll(m) }
+                item(R.string.report, Icons.Rounded.Flag) { ask = "report" }
                 if (m.organizerId == Repo.me) item(R.string.delete_match, Icons.Rounded.Delete) { ask = "delete" }
                 else if (!admin && Repo.me in m.memberIds) item(R.string.leave_match, Icons.AutoMirrored.Rounded.Logout) { ask = "leave" }
             }
@@ -119,6 +121,7 @@ private fun MatchLoaded(m: Match, onBack: () -> Unit, onEdit: () -> Unit, onLine
         }
     }
     when (ask) {
+        "report" -> ReportDialog(m.code) { ask = null }
         "cancel" -> Confirm(s(R.string.cancel_match), s(R.string.cancel_match_text), s(R.string.cancel_match), true, { Repo.updateMatch(m, mapOf("status" to MStatus.CANCELLED)) }) { ask = null }
         "delete" -> Confirm(s(R.string.delete_match), s(R.string.delete_match_text), s(R.string.delete), true, { Repo.deleteMatch(m.code); onBack() }) { ask = null }
         "leave" -> Confirm(s(R.string.leave_match), s(R.string.leave_match_text), s(R.string.leave), true, { Repo.leaveMatch(m, ui.mine); onBack() }) { ask = null }
@@ -392,6 +395,7 @@ private fun PlayerSheet(ui: MatchUi, p: Player, onClose: () -> Unit) {
     val m = ui.m
     var d by remember(p.id) { mutableStateOf(p) }
     var del by remember { mutableStateOf(false) }
+    var block by remember { mutableStateOf(false) }
     ModalBottomSheet(onClose, sheetState = rememberModalBottomSheetState(true), containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding().imePadding(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) { Avatar(p, 48.dp); Spacer(Modifier.width(12.dp)); Text(p.name, Modifier.weight(1f), style = MaterialTheme.typography.headlineSmall)
@@ -415,8 +419,10 @@ private fun PlayerSheet(ui: MatchUi, p: Player, onClose: () -> Unit) {
                 val now = ui.byId[p.id] ?: p // keep answers which arrived while the sheet was open
                 Repo.savePlayer(m.code, d.copy(name = d.name.trim(), status = now.status, respondedAt = now.respondedAt, changedAt = now.changedAt, approved = now.approved, uid = now.uid, source = now.source, regular = now.regular)); onClose() }
             if (ui.admin && m.status == MStatus.OPEN) TextButton({ del = true }, Modifier.fillMaxWidth()) { Text(s(R.string.remove_player), color = MaterialTheme.colorScheme.error) }
+            if (ui.admin && p.uid != null && p.uid != Repo.me && p.uid !in m.adminIds) TextButton({ block = true }, Modifier.fillMaxWidth()) { Text(s(R.string.block_player), color = MaterialTheme.colorScheme.error) }
             Spacer(Modifier.height(16.dp))
         }
     }
     if (del) Confirm(s(R.string.remove_player), s(R.string.remove_player_text, p.name), s(R.string.delete), true, { Repo.removePlayer(m, p); onClose() }) { del = false }
+    if (block) Confirm(s(R.string.block_player), s(R.string.block_player_text, p.name), s(R.string.block), true, { Repo.blockPlayer(m, p); onClose() }) { block = false }
 }

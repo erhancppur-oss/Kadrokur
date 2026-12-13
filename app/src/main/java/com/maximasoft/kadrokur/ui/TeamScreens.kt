@@ -73,12 +73,13 @@ private fun Group(g: Group, list: List<Player>?, onBack: () -> Unit, onEdit: () 
     fun run(f: suspend () -> Unit) { busy = true; scope.launch { try { f() } catch (e: CancellationException) { throw e } catch (e: Exception) { Repo.report(e) } finally { busy = false } } }
     Page(g.name, onBack, actions = {
         IconButton({ Share.send(c, Share.groupInvitation(c, g)) }) { Icon(Icons.Rounded.Share, s(R.string.share)) }
-        if (member) Box {
+        Box {
             IconButton({ menu = true }) { Icon(Icons.Rounded.MoreVert, s(R.string.menu)) }
             DropdownMenu(menu, { menu = false }) {
                 if (admin) DropdownMenuItem({ Text(s(R.string.edit_team)) }, { menu = false; onEdit() }, leadingIcon = { Icon(Icons.Rounded.Edit, null) })
+                DropdownMenuItem({ Text(s(R.string.report)) }, { menu = false; ask = "report" }, leadingIcon = { Icon(Icons.Rounded.Flag, null) })
                 if (g.ownerId == me) DropdownMenuItem({ Text(s(R.string.delete_team)) }, { menu = false; ask = "delete" }, leadingIcon = { Icon(Icons.Rounded.Delete, null) })
-                else if (!admin) DropdownMenuItem({ Text(s(R.string.leave_team)) }, { menu = false; ask = "leave" }, leadingIcon = { Icon(Icons.AutoMirrored.Rounded.Logout, null) })
+                else if (!admin && member) DropdownMenuItem({ Text(s(R.string.leave_team)) }, { menu = false; ask = "leave" }, leadingIcon = { Icon(Icons.AutoMirrored.Rounded.Logout, null) })
             }
         }
     }) { pad ->
@@ -125,6 +126,7 @@ private fun Group(g: Group, list: List<Player>?, onBack: () -> Unit, onEdit: () 
         }
     }
     when (ask) {
+        "report" -> ReportDialog(g.id) { ask = null }
         "skip" -> Confirm(s(R.string.skip_week), s(R.string.skip_week_text), s(R.string.skip_week), true, { run { Repo.skipWeek(g) } }) { ask = null }
         "delete" -> Confirm(s(R.string.delete_team), s(R.string.delete_team_text), s(R.string.delete), true, { Repo.deleteGroup(g.id); onBack() }) { ask = null }
         "leave" -> Confirm(s(R.string.leave_team), s(R.string.leave_match_text), s(R.string.leave), true, { Repo.leaveGroup(g, mine); onBack() }) { ask = null }
