@@ -16,7 +16,7 @@ import java.io.File
 
 /** Everything that leaves the app: texts and picture cards for WhatsApp, calendar entries, map links. */
 object Share {
-    private const val BASE = "https://erhancppur-oss.github.io/Kadrokur/m/"
+    private const val BASE = "https://kadrokur.github.io/m/"
     fun matchLink(code: String) = "$BASE?m=$code"
     fun groupLink(id: String) = "$BASE?g=$id"
 

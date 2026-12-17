@@ -35,6 +35,8 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="kadrokur.github.io" android:pathPrefix="/m" />
+                <!-- links shared by 1.0.0 -->
                 <data android:scheme="https" android:host="erhancppur-oss.github.io" android:pathPrefix="/Kadrokur/m" />
             </intent-filter>
         </activity>

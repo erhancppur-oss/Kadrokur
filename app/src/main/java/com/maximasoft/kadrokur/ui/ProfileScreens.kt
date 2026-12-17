@@ -40,7 +40,7 @@ import com.maximasoft.kadrokur.work.ReminderWorker
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-private const val PRIVACY = "https://erhancppur-oss.github.io/Kadrokur/privacy.html"
+private const val PRIVACY = "https://kadrokur.github.io/privacy.html"
 
 @Composable
 private fun LanguagePick() {

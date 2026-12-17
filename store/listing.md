@@ -1,7 +1,7 @@
 # Play listing – Kadrokur: Halı Saha Kadrosu
 
 Category: Sports · Ads: yes · In-app purchases: no · Target age: 18+
-Privacy: https://erhancppur-oss.github.io/Kadrokur/privacy.html · Account deletion: https://erhancppur-oss.github.io/Kadrokur/delete.html
+Privacy: https://kadrokur.github.io/privacy.html · Account deletion: https://kadrokur.github.io/delete.html
 
 ## Türkçe (tr-TR, varsayılan)
 **Ad:** Kadrokur: Halı Saha Kadrosu

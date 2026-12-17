@@ -59,7 +59,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun readLink(i: Intent?) {
         val u = i?.data ?: return
-        if (u.host != "erhancppur-oss.github.io") return
+        if (u.host != "kadrokur.github.io" && u.host != "erhancppur-oss.github.io") return
         u.getQueryParameter("m")?.let { Repo.cleanCode(it) }?.takeIf { it.length == 6 }?.let { pending.value = "match/$it"; return }
         u.getQueryParameter("g")?.let { Repo.cleanCode(it) }?.takeIf { it.length == 6 }?.let { pending.value = "group/$it" }
     }
