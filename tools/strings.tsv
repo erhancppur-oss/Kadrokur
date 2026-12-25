@@ -390,3 +390,5 @@ report_detail	Details (optional)	Ayrıntı (isteğe bağlı)
 report_sent	Thank you, your report is sent.	Teşekkürler, bildiriminiz gönderildi.
 report_failed	Not sent. Check your connection.	Gönderilemedi. Bağlantınızı kontrol edin.
 send	Send	Gönder
+sounds	Sounds	Sesler
+sounds_sub	Whistle and ball	Düdük ve top sesi

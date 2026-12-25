@@ -1,6 +1,6 @@
 # Play listing – Kadrokur: Halı Saha Kadrosu
 
-Category: Sports · Ads: yes · In-app purchases: no · Target age: 18+
+Category: Sports · Ads: yes · In-app purchases: yes (remove_ads, one-time) · Target age: 18+
 Privacy: https://kadrokur.github.io/privacy.html · Account deletion: https://kadrokur.github.io/delete.html
 
 ## Türkçe (tr-TR, varsayılan)
@@ -39,7 +39,7 @@ SKOR VE İSTATİSTİK
 • Sezon boyu puan durumu, gol ve asist sıralaması
 • Paylaşmaya hazır kadro ve sonuç kartları
 
-Türkçe ve İngilizce, koyu ve açık görünüm. Kayıt gerekmez; adını yaz ve başla. Uygulama ücretsizdir ve reklam içerir. 18 yaş ve üzeri içindir.
+Türkçe ve İngilizce, koyu ve açık görünüm. Kayıt gerekmez; adını yaz ve başla. Uygulama ücretsizdir ve reklam içerir; 1 kez satın alarak tüm reklamları kapatabilirsin (abonelik yok). 18 yaş ve üzeri içindir.
 
 ## English (en-US)
 **Name:** Kadrokur: Football Team Maker
@@ -77,4 +77,4 @@ SCORES AND STATISTICS
 • Season standings, top scorers and assists
 • Line-up and result cards ready to share
 
-English and Turkish, dark and light theme. No registration: type your name and start. Free, with ads. For people aged 18 and over.
+English and Turkish, dark and light theme. No registration: type your name and start. Free, with ads; one purchase turns all of them off (no subscription). For people aged 18 and over.

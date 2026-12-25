@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import com.maximasoft.kadrokur.R
 import com.maximasoft.kadrokur.ads.Ads
+import com.maximasoft.kadrokur.ads.adsRemoved
 import com.maximasoft.kadrokur.data.*
 import com.maximasoft.kadrokur.engine.*
 import kotlinx.coroutines.Dispatchers
@@ -51,7 +52,7 @@ import kotlin.math.roundToInt
 @Composable
 fun Pitch(lineup: Lineup, players: Map<String, Player>, st: MatchSettings, modifier: Modifier = Modifier, highlight: String? = null, onDrop: ((String, Boolean, Float, Float) -> Unit)? = null) {
     Box(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) { BoxWithConstraints(Modifier.widthIn(max = 520.dp).fillMaxWidth().aspectRatio(.64f).clip(RoundedCornerShape(22.dp))) {
-        Canvas(Modifier.fillMaxSize()) { drawPitch() }
+        PitchPicture(Modifier.fillMaxSize())
         val w = constraints.maxWidth.toFloat(); val h = constraints.maxHeight.toFloat()
         val most = maxOf(lineup.a.size, lineup.b.size)
         // scaled with the pitch, so the rows never overlap on small phones
@@ -193,6 +194,7 @@ fun ShareCards(ui: MatchUi, onClose: () -> Unit) {
     val c = LocalContext.current; val scope = rememberCoroutineScope(); val m = ui.m
     val a = teamA(m.settings); val b = teamB(m.settings)
     var look by remember { mutableIntStateOf(0) }
+    val noAds = adsRemoved()
     var file by remember { mutableStateOf<java.io.File?>(null) }
     var bmp by remember { mutableStateOf<androidx.compose.ui.graphics.ImageBitmap?>(null) }
     LaunchedEffect(look, m, ui.players) {
@@ -204,7 +206,7 @@ fun ShareCards(ui: MatchUi, onClose: () -> Unit) {
     ModalBottomSheet(onClose, sheetState = rememberModalBottomSheetState(true), containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.height(400.dp), contentAlignment = Alignment.Center) { bmp?.let { androidx.compose.foundation.Image(it, s(R.string.card_preview), Modifier.fillMaxHeight().aspectRatio(it.width / it.height.toFloat()).clip(RoundedCornerShape(18.dp))) } ?: CircularProgressIndicator() }
-            Choice(Share.looks.indices.map { it to (s(listOf(R.string.look_turf, R.string.look_night, R.string.look_derby)[it]) + (if (it > 0 && !unlocked.value) " 🎬" else "")) }, look) { i ->
+            Choice(Share.looks.indices.map { it to (s(listOf(R.string.look_turf, R.string.look_night, R.string.look_derby)[it]) + (if (it > 0 && !unlocked.value && !noAds) " 🎬" else "")) }, look) { i ->
                 if (i == 0 || unlocked.value) look = i else c.activity()?.let { Ads.rewarded(it) { unlocked.value = true; look = i } } }
             WhatsAppButton(s(R.string.share_picture)) { file?.let { Share.send(c, Format.matchName(c, m) + "\n" + Share.matchLink(m.code), it) } }
             SoftButton(s(R.string.share_text), Icons.AutoMirrored.Rounded.Notes, Modifier.fillMaxWidth()) { Share.send(c, Share.lineupText(c, m, ui.names, a, b)) }
@@ -264,7 +266,7 @@ private fun Editor(m: Match, all: List<Player>, saved: Lineup?, propose: Boolean
         busy = true
         scope.launch {
             val r = withContext(Dispatchers.Default) { Balance.suggest(playing, sideA(playing.size), rules.toList(), if (extra) 6 else 3) }
-            list = r; busy = false; r.firstOrNull()?.let { pick(it) }
+            list = r; busy = false; com.maximasoft.kadrokur.kit.Sfx.kick(); r.firstOrNull()?.let { pick(it) }
         }
     }
     LaunchedEffect(Unit) { if (l.isEmpty && playing.size >= 2) suggest() }
@@ -309,7 +311,7 @@ private fun Editor(m: Match, all: List<Player>, saved: Lineup?, propose: Boolean
                 SoftButton(s(if (list.isEmpty()) R.string.ai_build else R.string.ai_again), Icons.Rounded.AutoAwesome, Modifier.weight(1f), !busy) { suggest() }
                 SoftButton(s(R.string.rules) + (if (rules.isNotEmpty()) " (${rules.size})" else ""), Icons.Rounded.Link, Modifier.weight(1f)) { ruleSheet = true }
             }
-            if (!extra && list.isNotEmpty()) TextButton({ c.activity()?.let { Ads.rewarded(it) { extra = true; suggest() } } }, Modifier.fillMaxWidth()) { Text("🎬 " + s(R.string.more_options)) }
+            if (!extra && list.isNotEmpty()) TextButton({ c.activity()?.let { Ads.rewarded(it) { extra = true; suggest() } } }, Modifier.fillMaxWidth()) { Text((if (adsRemoved()) "" else "🎬 ") + s(R.string.more_options)) }
             if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             TeamsBar(st, l)
             if (!l.isEmpty) Pitch(l, byId, st) { id, toA, x, y -> drop(id, toA, x, y) }

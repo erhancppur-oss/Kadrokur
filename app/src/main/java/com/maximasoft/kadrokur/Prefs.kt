@@ -22,6 +22,9 @@ object Prefs {
     var notifyPayments: Boolean
         get() = p.getBoolean("n_pay", true)
         set(v) = p.edit().putBoolean("n_pay", v).apply()
+    var sounds: Boolean
+        get() = p.getBoolean("sounds", true)
+        set(v) = p.edit().putBoolean("sounds", v).apply()
     var notifyAnswers: Boolean
         get() = p.getBoolean("n_ans", true)
         set(v) = p.edit().putBoolean("n_ans", v).apply()

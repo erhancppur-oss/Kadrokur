@@ -116,7 +116,7 @@ object Share {
         // team strip
         val strip = RectF(50f, top, 1030f, top + 118f)
         g.drawRoundRect(strip, 34f, 34f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x33000000 })
-        shirt(g, 64f, top + 18f, 84f, ca, ""); shirt(g, 932f, top + 18f, 84f, cb, "")
+        shirt(c, g, 64f, top + 18f, 84f, ca, ""); shirt(c, g, 932f, top + 18f, 84f, cb, "")
         val np = text(44f, Color.WHITE, align = Paint.Align.LEFT)
         g.drawText(fit(nameA, np, 250f), 164f, top + 75f, np)
         val np2 = text(44f, Color.WHITE, align = Paint.Align.RIGHT)
@@ -130,7 +130,9 @@ object Share {
         val f = RectF(50f, top, 1030f, bottom)
         g.save(); g.clipPath(Path().apply { addRoundRect(f, 36f, 36f, Path.Direction.CW) })
         val n = 12; val sh = f.height() / n
-        for (i in 0 until n) g.drawRect(f.left, f.top + i * sh, f.right, f.top + (i + 1) * sh + 1, Paint().apply { color = if (i % 2 == 0) look.turfA else look.turfB })
+        val grass = BitmapFactory.decodeResource(c.resources, R.drawable.grass)
+        g.drawBitmap(grass, null, f, Paint(Paint.FILTER_BITMAP_FLAG).apply { if (look !== looks[0]) colorFilter = tinted(look.turfA) })
+        if (grass == null) for (i in 0 until n) g.drawRect(f.left, f.top + i * sh, f.right, f.top + (i + 1) * sh + 1, Paint().apply { color = if (i % 2 == 0) look.turfA else look.turfB })
         val ln = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0xBBFFFFFF.toInt(); style = Paint.Style.STROKE; strokeWidth = 5f }
         val q = RectF(f.left + 26, f.top + 26, f.right - 26, f.bottom - 26)
         g.drawRect(q, ln); g.drawLine(q.left, q.centerY(), q.right, q.centerY(), ln); g.drawCircle(q.centerX(), q.centerY(), 120f, ln)
@@ -143,7 +145,7 @@ object Share {
             val x = f.left + f.width() * (if (isA) s.first else 1 - s.first)
             val half = f.height() / 2
             val y = if (isA) f.bottom - 70 - s.second * (half - 130) else f.top + 62 + s.second * (half - 130)
-            shirt(g, x - size / 2, y - size / 2, size, if (isA) ca else cb, p?.number?.takeIf { it > 0 }?.toString() ?: initials(p?.name ?: "?"))
+            shirt(c, g, x - size / 2, y - size / 2, size, if (isA) ca else cb, p?.number?.takeIf { it > 0 }?.toString() ?: initials(p?.name ?: "?"))
             val t = text(30f, Color.WHITE); val label = shortName(p?.name ?: "?")
             val tw = t.measureText(label)
             g.drawRoundRect(x - tw / 2 - 12, y + size / 2 + 4, x + tw / 2 + 12, y + size / 2 + 42, 19f, 19f, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x99000000.toInt() })
@@ -166,15 +168,20 @@ object Share {
         return File(dir, "kadrokur-${m.code}-${System.currentTimeMillis()}.png").also { o -> o.outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }; bmp.recycle() }
     }
 
-    private fun shirt(g: Canvas, x: Float, y: Float, s: Float, color: Int, label: String) {
-        val p = Path().apply {
-            moveTo(s * .34f, s * .04f); quadTo(s * .5f, s * .17f, s * .66f, s * .04f); lineTo(s * .80f, s * .10f); lineTo(s, s * .34f)
-            lineTo(s * .84f, s * .47f); lineTo(s * .77f, s * .39f); lineTo(s * .77f, s * .98f); lineTo(s * .23f, s * .98f); lineTo(s * .23f, s * .39f)
-            lineTo(s * .16f, s * .47f); lineTo(0f, s * .34f); lineTo(s * .20f, s * .10f); close()
-        }
+    /** Brightness of the picture times [color]. */
+    private fun tinted(color: Int) = ColorMatrixColorFilter(ColorMatrix(FloatArray(20).also { m ->
+        for ((row, v) in listOf(Color.red(color), Color.green(color), Color.blue(color)).withIndex()) { m[row * 5] = v / 255f * .9f; m[row * 5 + 1] = v / 255f * 1.5f; m[row * 5 + 2] = v / 255f * .3f }
+        m[18] = 1f
+    }))
+
+    private var cloth: Bitmap? = null
+    private fun shirt(c: Context, g: Canvas, x: Float, y: Float, s: Float, color: Int, label: String) {
+        val b = cloth ?: BitmapFactory.decodeResource(c.resources, R.drawable.shirt).also { cloth = it }
         g.save(); g.translate(x, y)
-        g.drawPath(p, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = color; setShadowLayer(8f, 0f, 5f, 0x66000000) })
-        g.drawPath(p, Paint(Paint.ANTI_ALIAS_FLAG).apply { this.color = Color.WHITE; style = Paint.Style.STROKE; strokeWidth = s * .035f; strokeJoin = Paint.Join.ROUND })
+        val q = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        q.colorFilter = PorterDuffColorFilter(0x66000000, PorterDuff.Mode.SRC_IN); g.drawBitmap(b, null, RectF(0f, s * .05f, s, s * 1.05f), q)
+        fun soft(v: Int) = v + (255 - v) * 7 / 100
+        q.colorFilter = PorterDuffColorFilter(Color.rgb(soft(Color.red(color)), soft(Color.green(color)), soft(Color.blue(color))), PorterDuff.Mode.MULTIPLY); g.drawBitmap(b, null, RectF(0f, 0f, s, s), q)
         val lum = (Color.red(color) * .299 + Color.green(color) * .587 + Color.blue(color) * .114) / 255
         if (label.isNotEmpty()) g.drawText(label, s / 2, s * .70f, text(s * .38f, if (lum > .65) 0xFF10160F.toInt() else Color.WHITE, black))
         g.restore()

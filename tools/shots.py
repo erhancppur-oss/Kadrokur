@@ -1,7 +1,7 @@
 """Frames raw captures as Play Store screenshots: python tools/shots.py RAW_DIR  (RAW_DIR/tr_home.png, en_home.png ...)"""
 import sys, pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-from art import turf, rounded, STORE, LIME
+from art import pic, rounded, STORE, LIME
 
 T = {"tr": [("home", "Halı saha maçını\nsaniyeler içinde kur"), ("match", "Kodu paylaş,\nherkes yanıt versin"), ("web", "Uygulama yoksa\nwebden yanıt verilir"), ("line", "Yapay zekâ ile\ndengeli kadro"),
             ("players", "Kim geliyor,\nkim ödedi?"), ("res", "Skor, gol, asist\nve maçın adamı"), ("table", "Sezon boyu\npuan durumu")],
@@ -10,10 +10,10 @@ T = {"tr": [("home", "Halı saha maçını\nsaniyeler içinde kur"), ("match", "
 W, H = 1080, 1920
 
 def frame(raw, text):
-    im = turf(W, H, 180).convert("RGBA"); d = ImageDraw.Draw(im, "RGBA")
-    d.ellipse([W/2 - 420, 520, W/2 + 420, 1360], outline=(255, 255, 255, 46), width=8); d.line([0, 940, W, 940], fill=(255, 255, 255, 46), width=8)
+    g = pic("grass.webp"); g = g.resize((round(g.width * H / g.height), H), Image.LANCZOS); im = g.crop(((g.width - W) // 2, 0, (g.width - W) // 2 + W, H))
+    im.alpha_composite(Image.new("RGBA", (W, H), (0, 30, 12, 90))); d = ImageDraw.Draw(im, "RGBA")
     f = ImageFont.truetype("C:/Windows/Fonts/seguibl.ttf", 84)
-    for i, line in enumerate(text.split("\n")): d.text((W/2, 110 + i * 104), line, font=f, fill="white" if i == 0 else LIME, anchor="mm")
+    for i, line in enumerate(text.split("\n")): d.text((W/2, 110 + i * 104), line, font=f, fill="white" if i == 0 else LIME, anchor="mm", stroke_width=5, stroke_fill="#06210f")
     s = Image.open(raw).convert("RGB")
     if s.width >= 1000: s = s.crop((0, 0, s.width, int(s.height * .943)))   # without the system buttons
     w = 820; s = s.resize((w, round(s.height * w / s.width)), Image.LANCZOS).crop((0, 0, w, H - 300 + 60)); s = rounded(s, 56)

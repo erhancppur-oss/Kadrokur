@@ -393,4 +393,6 @@
     <string name="report_sent">Thank you, your report is sent.</string>
     <string name="report_failed">Not sent. Check your connection.</string>
     <string name="send">Send</string>
+    <string name="sounds">Sounds</string>
+    <string name="sounds_sub">Whistle and ball</string>
 </resources>

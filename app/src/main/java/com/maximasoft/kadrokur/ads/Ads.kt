@@ -23,6 +23,7 @@ import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
 import com.maximasoft.kadrokur.BuildConfig
 import com.maximasoft.kadrokur.Prefs
+import com.maximasoft.kadrokur.kit.RemoveAds
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /** AdMob: no ad is requested before the consent form allows it, and none is shown while editing a line-up. */
@@ -34,7 +35,14 @@ object Ads {
     private var inter: InterstitialAd? = null
     private var reward: RewardedAd? = null
 
+    init {
+        RemoveAds.addListener { owned ->
+            if (owned) { inter = null; reward = null; ready.value = false; rewardReady.value = false }
+        }
+    }
+
     fun start(a: Activity) {
+        if (RemoveAds.owned()) return // buyers are not asked about ad consent
         val info = UserMessagingPlatform.getConsentInformation(a)
         info.requestConsentInfoUpdate(a, ConsentRequestParameters.Builder().build(), {
             if (a.isFinishing || a.isDestroyed) return@requestConsentInfoUpdate
@@ -44,10 +52,10 @@ object Ads {
     }
 
     private fun initSdk(a: Activity) {
-        if (started) return
+        if (started || RemoveAds.owned()) return
         started = true
         val app = a.applicationContext
-        Thread { MobileAds.initialize(app) { a.runOnUiThread { ready.value = true; loadInter(app); loadReward(app) } } }.start()
+        Thread { MobileAds.initialize(app) { a.runOnUiThread { if (RemoveAds.owned()) return@runOnUiThread; ready.value = true; loadInter(app); loadReward(app) } } }.start()
     }
 
     fun privacyOptionsRequired(c: Context) = UserMessagingPlatform.getConsentInformation(c).privacyOptionsRequirementStatus ==
@@ -66,6 +74,7 @@ object Ads {
 
     /** After a result was saved; three a day at most. */
     fun maybeInterstitial(a: Activity) {
+        if (RemoveAds.owned()) return
         val ad = inter
         if (ad == null) { if (started && ready.value) loadInter(a.applicationContext); return }
         if (!Prefs.takeDaily("inter", 3)) return
@@ -79,6 +88,7 @@ object Ads {
 
     /** Calls [onReward] when the video was watched. Without an available ad the extra is simply free. */
     fun rewarded(a: Activity, onReward: () -> Unit) {
+        if (RemoveAds.owned()) { onReward(); return }
         val ad = reward
         if (ad == null) { if (started && ready.value) loadReward(a.applicationContext); onReward(); return }
         reward = null; rewardReady.value = false
@@ -91,10 +101,23 @@ object Ads {
     }
 }
 
+/** True once the one-time purchase is owned; recomposes when that changes. */
+@Composable
+fun adsRemoved(): Boolean {
+    var owned by remember { mutableStateOf(RemoveAds.owned()) }
+    DisposableEffect(Unit) {
+        val l = RemoveAds.Changed { owned = it }
+        owned = RemoveAds.owned()
+        RemoveAds.addListener(l)
+        onDispose { RemoveAds.removeListener(l) }
+    }
+    return owned
+}
+
 @Composable
 fun Banner(modifier: Modifier = Modifier) {
     val ok by Ads.ready.collectAsState()
-    if (!ok) return
+    if (!ok || adsRemoved()) return
     val context = LocalContext.current
     val width = LocalConfiguration.current.screenWidthDp
     val size = remember(width) { AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, width) }

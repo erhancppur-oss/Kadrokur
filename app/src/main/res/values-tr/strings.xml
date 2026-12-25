@@ -393,4 +393,6 @@
     <string name="report_sent">Teşekkürler, bildiriminiz gönderildi.</string>
     <string name="report_failed">Gönderilemedi. Bağlantınızı kontrol edin.</string>
     <string name="send">Gönder</string>
+    <string name="sounds">Sesler</string>
+    <string name="sounds_sub">Düdük ve top sesi</string>
 </resources>

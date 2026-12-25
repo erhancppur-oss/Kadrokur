@@ -30,6 +30,9 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -41,11 +44,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.maximasoft.kadrokur.R
 import com.maximasoft.kadrokur.data.*
 import java.text.SimpleDateFormat
+import kotlin.math.roundToInt
 import java.util.*
 
 // ---- theme ---------------------------------------------------------------------------------------------------------
@@ -272,69 +278,38 @@ fun ReportDialog(code: String, onClose: () -> Unit) {
 
 // ---- football drawings ---------------------------------------------------------------------------------------------
 
-fun shirtPath(w: Float, h: Float) = Path().apply {
-    moveTo(w * .34f, h * .04f); quadraticTo(w * .5f, h * .17f, w * .66f, h * .04f)
-    lineTo(w * .80f, h * .10f); lineTo(w * 1f, h * .34f); lineTo(w * .84f, h * .47f); lineTo(w * .77f, h * .39f)
-    lineTo(w * .77f, h * .93f); quadraticTo(w * .77f, h * .98f, w * .72f, h * .98f)
-    lineTo(w * .28f, h * .98f); quadraticTo(w * .23f, h * .98f, w * .23f, h * .93f)
-    lineTo(w * .23f, h * .39f); lineTo(w * .16f, h * .47f); lineTo(0f, h * .34f); lineTo(w * .20f, h * .10f); close()
-}
-
 fun onColor(c: Color) = if (c.luminance() > .42f) Color(0xFF10160F) else Color.White
 
 @Composable
 fun Shirt(color: Color, label: String, size: Dp, modifier: Modifier = Modifier, glow: Boolean = false) {
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
+        val cloth = painterResource(R.drawable.shirt)
         Canvas(Modifier.fillMaxSize()) {
-            val p = shirtPath(this.size.width, this.size.height)
-            translate(0f, this.size.height * .05f) { drawPath(p, Color.Black.copy(alpha = .28f)) }
-            drawPath(p, Brush.verticalGradient(listOf(lerp(color, Color.White, .16f), color, lerp(color, Color.Black, .22f))))
-            drawPath(p, if (glow) Lime else Color.White.copy(alpha = .85f), style = Stroke(this.size.width * (if (glow) .07f else .035f)))
+            if (glow) drawCircle(Brush.radialGradient(listOf(Lime.copy(alpha = .85f), Lime.copy(alpha = 0f)), center, this.size.width * .72f), this.size.width * .72f)
+            with(cloth) {
+                translate(0f, this@Canvas.size.height * .045f) { draw(this@Canvas.size, .38f, ColorFilter.tint(Color.Black)) }
+                // white cloth multiplied by the team colour; never completely black, so that folds stay visible
+                draw(this@Canvas.size, 1f, ColorFilter.tint(lerp(color, Color.White, .07f), BlendMode.Modulate))
+            }
         }
         Text(label, color = onColor(color), fontSize = with(LocalDensity.current) { (size * .34f).toSp() }, fontWeight = FontWeight.Black, fontFamily = Sport, maxLines = 1, modifier = Modifier.padding(top = size * .06f))
     }
 }
 
-/** Striped turf with markings. Goals are at the top and the bottom. */
-fun DrawScope.drawPitch() {
-    val stripes = 12; val h = size.height / stripes
-    for (i in 0 until stripes) drawRect(if (i % 2 == 0) PitchGreen else PitchGreen2, Offset(0f, i * h), Size(size.width, h + 1))
-    drawRect(Brush.radialGradient(listOf(Color.White.copy(alpha = .10f), Color.Transparent, Color.Black.copy(alpha = .18f)), center, size.height * .62f))
-    val m = size.width * .035f; val w = size.width; val H = size.height
-    val line = Color.White.copy(alpha = .78f); val st = Stroke(w * .006f)
-    drawRect(line, Offset(m, m), Size(w - 2 * m, H - 2 * m), style = st)
-    drawLine(line, Offset(m, H / 2), Offset(w - m, H / 2), st.width)
-    drawCircle(line, w * .14f, center, style = st); drawCircle(line, w * .01f, center)
-    val bw = w * .52f; val bh = H * .115f; val gw = w * .26f; val gh = H * .045f
-    for (top in listOf(true, false)) {
-        fun y(v: Float, height: Float) = if (top) m + v else H - m - v - height
-        drawRect(line, Offset((w - bw) / 2, y(0f, bh)), Size(bw, bh), style = st)
-        drawRect(line, Offset((w - gw) / 2, y(0f, gh)), Size(gw, gh), style = st)
-        drawRect(Color.White, Offset((w - gw * .62f) / 2, if (top) m - w * .018f else H - m), Size(gw * .62f, w * .018f))
-        val r = w * .09f; val cy = if (top) m + bh else H - m - bh
-        drawArc(line, if (top) 25f else 205f, 130f, false, Offset(w / 2 - r, cy - r * .9f), Size(2 * r, 1.8f * r), style = st)
-    }
-    val c = w * .035f
-    drawArc(line, 0f, 90f, false, Offset(m - c, m - c), Size(2 * c, 2 * c), style = st)
-    drawArc(line, 90f, 90f, false, Offset(w - m - c, m - c), Size(2 * c, 2 * c), style = st)
-    drawArc(line, 270f, 90f, false, Offset(m - c, H - m - c), Size(2 * c, 2 * c), style = st)
-    drawArc(line, 180f, 90f, false, Offset(w - m - c, H - m - c), Size(2 * c, 2 * c), style = st)
-}
+/** Grass pitch with markings (tools/art: own render). Goals are at the top and the bottom. */
+@Composable
+fun PitchPicture(modifier: Modifier = Modifier) = Image(painterResource(R.drawable.pitch), null, modifier, contentScale = ContentScale.FillBounds)
 
-/** Header card with a slanted turf pattern. */
-fun Modifier.turf(): Modifier = drawBehind {
-    drawRect(Brush.linearGradient(listOf(Color(0xFF1F7A43), Color(0xFF0F4A2A)), Offset.Zero, Offset(size.width, size.height)))
-    val step = size.width / 7
-    var x = -size.height
-    var i = 0
-    while (x < size.width) {
-        if (i++ % 2 == 0) drawPath(Path().apply { moveTo(x, size.height); lineTo(x + size.height * .6f, 0f); lineTo(x + size.height * .6f + step, 0f); lineTo(x + step, size.height); close() }, Color.White.copy(alpha = .045f))
-        x += step
+/** Header card: floodlit grass and a ball, darker on the text side. Without the ball where text also stands on the right. */
+@Composable
+fun Modifier.turf(ball: Boolean = true): Modifier {
+    val pic = ImageBitmap.imageResource(R.drawable.header)
+    return drawBehind {
+        val k = maxOf(size.width / pic.width, size.height / pic.height)
+        val w = (size.width / k).roundToInt().coerceAtMost(pic.width); val h = (size.height / k).roundToInt().coerceAtMost(pic.height)
+        drawImage(pic, IntOffset(if (ball) pic.width - w else 0, ((pic.height - h) * .62f).roundToInt()), IntSize(w, h), IntOffset.Zero, IntSize(size.width.roundToInt(), size.height.roundToInt()))
+        drawRect(if (ball) Brush.horizontalGradient(0f to Color(0xC8041509), .78f to Color(0xA0041509), 1f to Color(0x38041509)) else SolidColor(Color(0xA8041509)))
     }
-    val r = size.height * .55f
-    val c = Offset(size.width * .98f, size.height * .5f)
-    drawCircle(Color.White.copy(alpha = .10f), r, c, style = Stroke(4f))
-    drawLine(Color.White.copy(alpha = .10f), Offset(c.x, 0f), Offset(c.x, size.height), 4f)
 }
 
 /** Semicircle gauge for the balance score. */

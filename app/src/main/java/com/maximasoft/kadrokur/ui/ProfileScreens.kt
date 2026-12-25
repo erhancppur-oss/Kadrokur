@@ -34,6 +34,9 @@ import com.maximasoft.kadrokur.BuildConfig
 import com.maximasoft.kadrokur.Prefs
 import com.maximasoft.kadrokur.R
 import com.maximasoft.kadrokur.ads.Ads
+import com.maximasoft.kadrokur.ads.adsRemoved
+import com.maximasoft.kadrokur.kit.RemoveAds
+import com.maximasoft.kadrokur.kit.Sfx
 import com.maximasoft.kadrokur.data.*
 import com.maximasoft.kadrokur.work.Notifier
 import com.maximasoft.kadrokur.work.ReminderWorker
@@ -122,6 +125,8 @@ fun ProfileScreen() {
                 rem = v; Prefs.reminderHours = v
                 scope.launch { try { ReminderWorker.schedule(c.applicationContext, Repo.cachedMyMatches()) } catch (e: CancellationException) { throw e } catch (e: Exception) { Repo.report(e) } } }
             SwitchRow(s(R.string.notify_pay), s(R.string.notify_pay_sub), pay) { pay = it; Prefs.notifyPayments = it }
+            var snd by remember { mutableStateOf(Prefs.sounds) }
+            SwitchRow(s(R.string.sounds), s(R.string.sounds_sub), snd) { snd = it; Prefs.sounds = it; Sfx.kick() }
             SwitchRow(s(R.string.notify_answers), null, ans) { ans = it; Prefs.notifyAnswers = it }
         }
         Panel {
@@ -129,8 +134,11 @@ fun ProfileScreen() {
             Text(s(R.string.theme), style = MaterialTheme.typography.titleMedium)
             Choice(listOf("dark" to s(R.string.theme_dark), "light" to s(R.string.theme_light), "system" to s(R.string.theme_system)), theme) { Prefs.setTheme(it) }
         }
+        adsRemoved() // redraws the label after the purchase
         Panel {
             @Composable fun link(t: Int, f: () -> Unit) = Text(s(t), Modifier.fillMaxWidth().clickable(onClick = f).padding(vertical = 12.dp), style = MaterialTheme.typography.bodyLarge)
+            Text("⭐ " + RemoveAds.label(c), Modifier.fillMaxWidth().clickable { c.activity()?.let { RemoveAds.open(it) } }.padding(vertical = 12.dp),
+                style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             link(R.string.privacy) { Share.open(c, PRIVACY) }
             if (Ads.privacyOptionsRequired(c)) link(R.string.ad_choices) { c.activity()?.let { Ads.showPrivacyOptions(it) } }
             link(R.string.share_app) { Share.send(c, recommend + "\nhttps://play.google.com/store/apps/details?id=com.maximasoft.kadrokur") }

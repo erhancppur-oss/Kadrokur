@@ -51,7 +51,7 @@ fun ResultTab(ui: MatchUi) {
 @Composable
 private fun ScoreBoard(ui: MatchUi, r: MatchResult) {
     val m = ui.m; val st = m.settings
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).turf().padding(18.dp)) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).turf(ball = false).padding(18.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) { Shirt(Color(st.colorA.toInt()), "", 52.dp); Text(teamA(st), color = Color.White, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center) }
             Text("${r.scoreA} - ${r.scoreB}", color = Color.White, style = MaterialTheme.typography.displayMedium)
@@ -105,6 +105,7 @@ private fun ResultEditor(ui: MatchUi, onDone: () -> Unit) {
     if (bad) Text(s(R.string.score_low), color = MaterialTheme.colorScheme.error)
     BigButton(s(R.string.save_result), Icons.Rounded.Check, enabled = !bad) {
         Repo.saveResult(m, MatchResult(a, b, goals.filterValues { it > 0 }, assists.filterValues { it > 0 }, old?.ratings ?: emptyMap(), old?.mvp), m.lineup)
+        com.maximasoft.kadrokur.kit.Sfx.whistle()
         onDone(); c.activity()?.let { Ads.maybeInterstitial(it) }
     }
     TextButton(onDone, Modifier.fillMaxWidth()) { Text(s(R.string.cancel)) }

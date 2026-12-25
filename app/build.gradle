@@ -32,8 +32,8 @@ android {
         applicationId 'com.maximasoft.kadrokur'
         minSdk 26
         targetSdk 36
-        versionCode 2
-        versionName '1.0.1'
+        versionCode 3
+        versionName '1.1.0'
     }
 
     // the language is switched inside the app: ship both languages in every install
@@ -115,6 +115,9 @@ dependencies {
 
     implementation 'com.google.android.gms:play-services-ads:24.9.0'
     implementation 'com.google.android.ump:user-messaging-platform:4.0.0'
+
+    // one-time "buy once, all ads off" purchase
+    implementation 'com.android.billingclient:billing:8.0.0'
 
     testImplementation 'junit:junit:4.13.2'
 }
