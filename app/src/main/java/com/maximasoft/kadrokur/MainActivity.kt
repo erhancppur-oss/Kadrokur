@@ -1,11 +1,8 @@
 package com.maximasoft.kadrokur
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
@@ -17,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -42,16 +40,20 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
+        // edge-to-edge: bar colours come from the theme, so no API that Android 15 deprecated is called
+        WindowCompat.setDecorFitsSystemWindows(window, false)
         if (savedInstanceState == null) readLink(intent)
         Notifier.createChannels(applicationContext)
         setContent {
             val mode by Prefs.theme.collectAsState()
             val dark = isDark(mode)
             LaunchedEffect(dark) {
-                val bar = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                enableEdgeToEdge(bar, bar)
+                WindowCompat.getInsetsController(window, window.decorView).run { isAppearanceLightStatusBars = !dark; isAppearanceLightNavigationBars = !dark }
             }
-            KadrokurTheme(mode) { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { Root(pending) } }
+            KadrokurTheme(mode) { Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                // side bars and camera cutouts in landscape; the screens handle top and bottom themselves
+                Box(Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) { Root(pending) }
+            } }
         }
     }
 

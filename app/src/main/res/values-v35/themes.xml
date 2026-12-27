@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Kadrokur" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/pitch_dark</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+</resources>

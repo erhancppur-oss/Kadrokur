@@ -32,8 +32,8 @@ android {
         applicationId 'com.maximasoft.kadrokur'
         minSdk 26
         targetSdk 36
-        versionCode 3
-        versionName '1.1.0'
+        versionCode 4
+        versionName '1.1.1'
     }
 
     // the language is switched inside the app: ship both languages in every install
@@ -64,6 +64,8 @@ android {
         release {
             minifyEnabled true
             shrinkResources true
+            // firebase-auth keeps every class of com.google.android.gms.internal (ads, measurement, ...): proguard-rules.pro has the narrow version
+            optimization.keepRules.ignoreFrom('com.google.firebase:firebase-auth')
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             manifestPlaceholders = [admobAppId: REAL_APP]
             buildConfigField 'String', 'AD_BANNER', "\"${REAL_BANNER}\""
